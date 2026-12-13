@@ -1,5 +1,5 @@
 // The website's side of the shared account API in app/v1/auth.
-export interface AuthUser { id: string; username: string; email: string }
+export interface AuthUser { id: string; username: string; email: string; avatar?: string | null }
 export interface AuthFailure { code: string; message: string }
 export type Result<T> = { ok: true; data: T } | { ok: false; error: AuthFailure };
 

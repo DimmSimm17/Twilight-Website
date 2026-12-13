@@ -13,7 +13,7 @@ const STORE_URL = 'https://store.twilightlauncher.com';
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<{ username: string } | null | undefined>(undefined); // undefined = still checking
+  const [user, setUser] = useState<{ username: string; avatar?: string | null } | null | undefined>(undefined); // undefined = still checking
   const [open, setOpen] = useState<'lang' | 'user' | null>(null);
 
   useEffect(() => { setOpen(null);
@@ -72,7 +72,7 @@ export default function Header() {
       {user ? (
         <div className="top__item">
           <button className="top__btn" aria-expanded={open === 'user'} onClick={() => toggle('user')}>
-            <span className="avatar">{user.username[0]?.toUpperCase()}</span>
+            <span className="avatar">{user.avatar ? <img src={user.avatar} alt="" /> : user.username[0]?.toUpperCase()}</span>
             {user.username}
           </button>
           {open === 'user' && (

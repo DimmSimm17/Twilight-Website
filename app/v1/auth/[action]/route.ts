@@ -15,9 +15,9 @@ const badCode = or(400, 'invalid_code', 'That code is incorrect or has expired.'
 const expired = or(401, 'session_expired', 'Your session has expired. Please sign in again.');
 
 async function session(s: any) {
-  const rows = await supa(`/rest/v1/profiles?select=username&id=eq.${s.user.id}`, undefined, s.access_token, 'GET');
+  const rows = await supa(`/rest/v1/profiles?select=*&id=eq.${s.user.id}`, undefined, s.access_token, 'GET');
   return {
-    user: { id: s.user.id, username: rows[0]?.username ?? 'Player', email: s.user.email },
+    user: { id: s.user.id, username: rows[0]?.username ?? 'Player', avatar: rows[0]?.avatar ?? null, email: s.user.email },
     accessToken: s.access_token as string,
     refreshToken: s.refresh_token as string,
   };
