@@ -1,0 +1,430 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
+import type { FormEvent, InputHTMLAttributes } from 'react';
+import type { AuthFailure, AuthUser, Result } from '../../lib/auth';
+import {
+  isVerificationCode,
+  validateEmail,
+  validatePassword,
+  validateUsername,
+} from '../../lib/validation';
+import { auth } from '../../lib/auth';
+import './auth.css';
+
+type View = 'signin' | 'register' | 'verify' | 'forgot' | 'reset';
+type SignInStep = 'email' | 'password';
+
+type FieldProps = {
+  label: string;
+  error?: string | null;
+} & InputHTMLAttributes<HTMLInputElement>;
+
+function Field({ label, error, ...input }: FieldProps) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label className="field__label" htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        className={`field__input${error ? ' field__input--invalid' : ''}`}
+        aria-invalid={error ? true : undefined}
+        {...input}
+      />
+      {error && (
+        <p className="field__hint" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const TITLES: Record<View, string> = {
+  signin: 'Sign in to Twilight',
+  register: 'Create your account',
+  verify: 'Verify your email',
+  forgot: 'Reset your password',
+  reset: 'Choose a new password',
+};
+
+export default function SignInPage() {
+  const router = useRouter();
+  const onSignedIn = (_user: AuthUser) => router.push('/');
+  const [view, setView] = useState<View>('signin');
+  const [step, setStep] = useState<SignInStep>('email');
+  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Record<string, string | null>>({});
+
+  function go(next: View, message: string | null = null) {
+    setView(next);
+    setStep('email');
+    setNotice(message);
+    setError(null);
+    setErrors({});
+    setPassword('');
+    setConfirm('');
+    setCode('');
+  }
+
+  /** Returns true (and shows the errors) if any field failed validation. */
+  function hasErrors(found: Record<string, string | null>): boolean {
+    setErrors(found);
+    return Object.values(found).some(Boolean);
+  }
+
+  async function run<T>(
+    call: () => Promise<Result<T>>,
+    onOk: (data: T) => void,
+    onFail?: (failure: AuthFailure) => boolean,
+  ) {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await call();
+      if (result.ok === true) onOk(result.data);
+      else if (result.ok === false && !onFail?.(result.error))
+        setError(result.error.message);
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function submitSignIn(e: FormEvent) {
+    e.preventDefault();
+
+    if (step === 'email') {
+      if (hasErrors({ email: validateEmail(email) })) return;
+      setError(null);
+      setNotice(null);
+      setStep('password');
+      return;
+    }
+
+    if (hasErrors({ password: password ? null : 'Enter your password.' }))
+      return;
+    void run(
+      () => auth.signIn({ email, password }),
+      onSignedIn,
+      (failure) => {
+        if (failure.code !== 'email_not_verified') return false;
+        go('verify', failure.message);
+        return true;
+      },
+    );
+  }
+
+  function submitRegister(e: FormEvent) {
+    e.preventDefault();
+    if (
+      hasErrors({
+        username: validateUsername(username),
+        email: validateEmail(email),
+        password: validatePassword(password),
+        confirm: confirm === password ? null : 'Passwords do not match.',
+      })
+    ) {
+      return;
+    }
+    void run(
+      () => auth.register({ username, email, password }),
+      () => go('verify', `We sent a 6-digit code to ${email.trim()}.`),
+    );
+  }
+
+  function submitVerify(e: FormEvent) {
+    e.preventDefault();
+    if (
+      hasErrors({
+        code: isVerificationCode(code) ? null : 'Enter the 6-digit code.',
+      })
+    )
+      return;
+    void run(
+      () => auth.verifyEmail({ email, code }),
+      () => go('signin', 'Email verified. You can now sign in.'),
+    );
+  }
+
+  function submitForgot(e: FormEvent) {
+    e.preventDefault();
+    if (hasErrors({ email: validateEmail(email) })) return;
+    void run(
+      () => auth.requestPasswordReset({ email }),
+      () =>
+        go(
+          'reset',
+          `If an account exists for ${email.trim()}, we sent a 6-digit code to it.`,
+        ),
+    );
+  }
+
+  function submitReset(e: FormEvent) {
+    e.preventDefault();
+    if (
+      hasErrors({
+        code: isVerificationCode(code) ? null : 'Enter the 6-digit code.',
+        password: validatePassword(password),
+        confirm: confirm === password ? null : 'Passwords do not match.',
+      })
+    ) {
+      return;
+    }
+    void run(
+      () => auth.resetPassword({ email, code, password }),
+      () => go('signin', 'Password updated. Sign in with your new password.'),
+    );
+  }
+
+  const emailField = (
+    <Field
+      label="Email"
+      type="email"
+      autoComplete="email"
+      value={email}
+      error={errors['email']}
+      onChange={(e) => setEmail(e.target.value)}
+    />
+  );
+
+  const codeField = (
+    <Field
+      label="Verification code"
+      inputMode="numeric"
+      autoComplete="one-time-code"
+      maxLength={6}
+      value={code}
+      error={errors['code']}
+      onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+    />
+  );
+
+  const submitLabel = (idle: string) => (busy ? 'Please wait…' : idle);
+
+  return (
+    <main className="auth">
+      <div className="auth__card">
+        <header className="auth__header">
+          <img
+            className="auth__logo"
+            src="/logo.png"
+            alt="Twilight"
+            draggable={false}
+          />
+          <h1 className="auth__title">{TITLES[view]}</h1>
+        </header>
+        {notice && (
+          <p className="alert alert--ok" role="status">
+            {notice}
+          </p>
+        )}
+        {error && (
+          <p className="alert alert--error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {view === 'signin' && (
+          <form className="auth__fields" onSubmit={submitSignIn} noValidate>
+            {step === 'email' ? (
+              <Field
+                label="Email"
+                type="email"
+                autoComplete="username"
+                autoFocus
+                value={email}
+                error={errors['email']}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            ) : (
+              <>
+                <div className="auth__identity">
+                  <span className="auth__identity-email">{email.trim()}</span>
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() => {
+                      setStep('email');
+                      setPassword('');
+                      setErrors({});
+                      setError(null);
+                    }}
+                  >
+                    Change
+                  </button>
+                </div>
+                <Field
+                  label="Password"
+                  type="password"
+                  autoComplete="current-password"
+                  autoFocus
+                  value={password}
+                  error={errors['password']}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </>
+            )}
+
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {step === 'email' ? 'Continue' : submitLabel('Sign in')}
+            </button>
+
+            <div className="auth__links auth__links--center">
+              {step === 'password' && (
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => go('forgot')}
+                >
+                  Forgot password?
+                </button>
+              )}
+              <span className="muted">
+                New here?{' '}
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => go('register')}
+                >
+                  Create an account
+                </button>
+              </span>
+            </div>
+          </form>
+        )}
+
+        {view === 'register' && (
+          <form className="auth__fields" onSubmit={submitRegister} noValidate>
+            <Field
+              label="Username"
+              autoComplete="username"
+              value={username}
+              error={errors['username']}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+            {emailField}
+            <div className="auth__row">
+              <Field
+                label="Password"
+                type="password"
+                autoComplete="new-password"
+                value={password}
+                error={errors['password']}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <Field
+                label="Confirm password"
+                type="password"
+                autoComplete="new-password"
+                value={confirm}
+                error={errors['confirm']}
+                onChange={(e) => setConfirm(e.target.value)}
+              />
+            </div>
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {submitLabel('Create account')}
+            </button>
+            <div className="auth__links auth__links--center">
+              <button
+                type="button"
+                className="link"
+                onClick={() => go('signin')}
+              >
+                Already have an account? Sign in
+              </button>
+            </div>
+          </form>
+        )}
+
+        {view === 'verify' && (
+          <form className="auth__fields" onSubmit={submitVerify} noValidate>
+            {emailField}
+            {codeField}
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {submitLabel('Verify email')}
+            </button>
+            <div className="auth__links auth__links--center">
+              <button
+                type="button"
+                className="link"
+                onClick={() => go('signin')}
+              >
+                Back to sign in
+              </button>
+            </div>
+          </form>
+        )}
+
+        {view === 'forgot' && (
+          <form className="auth__fields" onSubmit={submitForgot} noValidate>
+            <p className="auth__lead">
+              Enter your email and we will send you a reset code.
+            </p>
+            {emailField}
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {submitLabel('Send code')}
+            </button>
+            <div className="auth__links auth__links--center">
+              <button
+                type="button"
+                className="link"
+                onClick={() => go('signin')}
+              >
+                Back to sign in
+              </button>
+            </div>
+          </form>
+        )}
+
+        {view === 'reset' && (
+          <form className="auth__fields" onSubmit={submitReset} noValidate>
+            {emailField}
+            {codeField}
+            <div className="auth__row">
+              <Field
+                label="New password"
+                type="password"
+                autoComplete="new-password"
+                value={password}
+                error={errors['password']}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <Field
+                label="Confirm new password"
+                type="password"
+                autoComplete="new-password"
+                value={confirm}
+                error={errors['confirm']}
+                onChange={(e) => setConfirm(e.target.value)}
+              />
+            </div>
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {submitLabel('Update password')}
+            </button>
+            <div className="auth__links auth__links--center">
+              <button
+                type="button"
+                className="link"
+                onClick={() => go('signin')}
+              >
+                Back to sign in
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </main>
+  );
+}
