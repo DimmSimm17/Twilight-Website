@@ -1,19 +1,18 @@
-import { Fail, supa } from '@/lib/supabase'; // use the same import path your other /v1 routes use
+// Library for the launcher: the games this account owns or was granted, including ones hidden
+// from the store. Needs a Bearer token.
+import { NextRequest, NextResponse } from 'next/server';
+import { Fail, supa } from '../../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
-/** The games the signed-in player owns or was granted, including ones hidden from the store. */
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   try {
-    const token = req.headers.get('authorization')?.replace(/^Bearer /i, '');
-    if (!token) throw new Fail(401, 'session_expired', 'Not signed in.');
-    // Runs as the player (publishable key + their token), so library_list() sees the right auth.uid().
+    const token = req.headers.get('authorization')?.replace(/^Bearer /, '');
+    if (!token) throw new Fail(401, 'session_expired', 'Please sign in again.');
     const games = await supa('/rest/v1/rpc/library_list', {}, token);
-    return Response.json({ games: Array.isArray(games) ? games : [] });
+    return NextResponse.json({ games: Array.isArray(games) ? games : [] });
   } catch (e) {
-    if (e instanceof Fail) {
-      return Response.json({ error: { code: e.code, message: e.message } }, { status: e.status });
-    }
-    return Response.json({ error: { code: 'unknown', message: 'Could not load your library.' } }, { status: 500 });
+    const f = e instanceof Fail ? e : new Fail(500, 'unknown', 'Something went wrong.');
+    return NextResponse.json({ error: { code: f.code, message: f.message } }, { status: f.status === 403 ? 401 : f.status });
   }
 }
