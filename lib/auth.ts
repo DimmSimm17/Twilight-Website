@@ -13,10 +13,21 @@ async function notConnected<T>(): Promise<Result<T>> {
   };
 }
 
-export const auth = {
+const calls = {
   signIn: (_: { email: string; password: string }) => notConnected<AuthUser>(),
   register: (_: { username: string; email: string; password: string }) => notConnected<null>(),
   verifyEmail: (_: { email: string; code: string }) => notConnected<null>(),
   requestPasswordReset: (_: { email: string }) => notConnected<null>(),
   resetPassword: (_: { email: string; code: string; password: string }) => notConnected<null>(),
 };
+// To preview the signed-in menu with `npm run dev`, add this line to .env.local:
+// NEXT_PUBLIC_PREVIEW_USER=YourName
+let preview =
+  process.env.NODE_ENV === 'development' ? process.env.NEXT_PUBLIC_PREVIEW_USER : undefined;
+
+export const session = {
+  getUser: async (): Promise<AuthUser | null> =>
+    preview ? { id: 'preview', username: preview, email: 'preview@example.com' } : null,
+  signOut: async () => { preview = undefined; },
+};
+export const auth = { ...calls, ...session };

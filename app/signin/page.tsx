@@ -11,6 +11,7 @@ import {
   validateUsername,
 } from '../../lib/validation';
 import { auth } from '../../lib/auth';
+import { useT } from '../../lib/i18n';
 import './auth.css';
 
 type View = 'signin' | 'register' | 'verify' | 'forgot' | 'reset';
@@ -23,10 +24,11 @@ type FieldProps = {
 
 function Field({ label, error, ...input }: FieldProps) {
   const id = useId();
+  const { t } = useT();
   return (
     <div className="field">
       <label className="field__label" htmlFor={id}>
-        {label}
+        {t(label)}
       </label>
       <input
         id={id}
@@ -36,7 +38,7 @@ function Field({ label, error, ...input }: FieldProps) {
       />
       {error && (
         <p className="field__hint" role="alert">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>
@@ -53,6 +55,7 @@ const TITLES: Record<View, string> = {
 
 export default function SignInPage() {
   const router = useRouter();
+  const { t } = useT();
   const onSignedIn = (_user: AuthUser) => router.push('/');
   const [view, setView] = useState<View>('signin');
   const [step, setStep] = useState<SignInStep>('email');
@@ -140,7 +143,7 @@ export default function SignInPage() {
     }
     void run(
       () => auth.register({ username, email, password }),
-      () => go('verify', `We sent a 6-digit code to ${email.trim()}.`),
+      () => go('verify', 'We sent a 6-digit code to {email}.'),
     );
   }
 
@@ -166,7 +169,7 @@ export default function SignInPage() {
       () =>
         go(
           'reset',
-          `If an account exists for ${email.trim()}, we sent a 6-digit code to it.`,
+          'If an account exists for {email}, we sent a 6-digit code to it.',
         ),
     );
   }
@@ -211,7 +214,7 @@ export default function SignInPage() {
     />
   );
 
-  const submitLabel = (idle: string) => (busy ? 'Please wait…' : idle);
+  const submitLabel = (idle: string) => t(busy ? 'Please wait…' : idle);
 
   return (
     <main className="auth">
@@ -223,16 +226,16 @@ export default function SignInPage() {
             alt="Twilight"
             draggable={false}
           />
-          <h1 className="auth__title">{TITLES[view]}</h1>
+          <h1 className="auth__title">{t(TITLES[view])}</h1>
         </header>
         {notice && (
           <p className="alert alert--ok" role="status">
-            {notice}
+            {t(notice).replace('{email}', email.trim())}
           </p>
         )}
         {error && (
           <p className="alert alert--error" role="alert">
-            {error}
+            {t(error)}
           </p>
         )}
 
@@ -262,7 +265,7 @@ export default function SignInPage() {
                       setError(null);
                     }}
                   >
-                    Change
+                    {t('Change')}
                   </button>
                 </div>
                 <Field
@@ -278,7 +281,7 @@ export default function SignInPage() {
             )}
 
             <button type="submit" className="btn btn--primary" disabled={busy}>
-              {step === 'email' ? 'Continue' : submitLabel('Sign in')}
+              {step === 'email' ? t('Continue') : submitLabel('Sign in')}
             </button>
 
             <div className="auth__links auth__links--center">
@@ -288,17 +291,17 @@ export default function SignInPage() {
                   className="link"
                   onClick={() => go('forgot')}
                 >
-                  Forgot password?
+                  {t('Forgot password?')}
                 </button>
               )}
               <span className="muted">
-                New here?{' '}
+                {t('New here?')}{' '}
                 <button
                   type="button"
                   className="link"
                   onClick={() => go('register')}
                 >
-                  Create an account
+                  {t('Create an account')}
                 </button>
               </span>
             </div>
@@ -342,7 +345,7 @@ export default function SignInPage() {
                 className="link"
                 onClick={() => go('signin')}
               >
-                Already have an account? Sign in
+                {t('Already have an account? Sign in')}
               </button>
             </div>
           </form>
@@ -361,7 +364,7 @@ export default function SignInPage() {
                 className="link"
                 onClick={() => go('signin')}
               >
-                Back to sign in
+                {t('Back to sign in')}
               </button>
             </div>
           </form>
@@ -370,7 +373,7 @@ export default function SignInPage() {
         {view === 'forgot' && (
           <form className="auth__fields" onSubmit={submitForgot} noValidate>
             <p className="auth__lead">
-              Enter your email and we will send you a reset code.
+              {t('Enter your email and we will send you a reset code.')}
             </p>
             {emailField}
             <button type="submit" className="btn btn--primary" disabled={busy}>
@@ -382,7 +385,7 @@ export default function SignInPage() {
                 className="link"
                 onClick={() => go('signin')}
               >
-                Back to sign in
+                {t('Back to sign in')}
               </button>
             </div>
           </form>
@@ -419,7 +422,7 @@ export default function SignInPage() {
                 className="link"
                 onClick={() => go('signin')}
               >
-                Back to sign in
+                {t('Back to sign in')}
               </button>
             </div>
           </form>

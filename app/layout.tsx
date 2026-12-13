@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Header from "./Header";
+import { LanguageProvider } from "../lib/i18n";
 
 export const metadata: Metadata = {
   title: "Twilight Games",
@@ -9,7 +11,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <LanguageProvider>
+          <Header />
+          {children}
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

@@ -80,14 +80,11 @@ h1 {
   color: var(--text-muted);
 }
 
-.signin-link {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  color: var(--tw-blue);
-  text-decoration: none;
-}
-
-.signin-link:hover {
-  text-decoration: underline;
-}
+.top { position: absolute; top: 1rem; right: 1.25rem; z-index: 5; display: flex; align-items: center; gap: 0.75rem; }
+.top__item { position: relative; }
+.top__btn { display: flex; align-items: center; gap: 0.6rem; min-height: 40px; padding: 0 0.4rem; background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--border); font-weight: 600; }
+.top__signin { display: inline-block; padding: 0.55rem 1.1rem; border-radius: var(--radius); background: var(--tw-purple); color: var(--bg); font-weight: 600; text-decoration: none; }
+.menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 200px; padding: 0.4rem; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.menu > * { padding: 0.65rem 0.8rem; background: none; border: 0; border-radius: var(--radius); color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.menu > :hover, .menu > [aria-current] { background: var(--border); }
