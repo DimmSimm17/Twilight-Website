@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useRouter } from 'next/navigation';
@@ -25,19 +26,27 @@ type FieldProps = {
 function Field({ label, error, ...input }: FieldProps) {
   const id = useId();
   const { t } = useT();
+
   return (
     <div className="field">
       <label className="field__label" htmlFor={id}>
         {t(label)}
       </label>
+
       <input
+        {...input}
         id={id}
         className={`field__input${error ? ' field__input--invalid' : ''}`}
         aria-invalid={error ? true : undefined}
-        {...input}
+        aria-describedby={error ? `${id}-error` : undefined}
       />
+
       {error && (
-        <p className="field__hint" role="alert">
+        <p
+          id={`${id}-error`}
+          className="field__hint"
+          role="alert"
+        >
           {t(error)}
         </p>
       )}
@@ -56,14 +65,18 @@ const TITLES: Record<View, string> = {
 export default function SignInPage() {
   const router = useRouter();
   const { t } = useT();
+
   const onSignedIn = (_user: AuthUser) => router.push('/');
+
   const [view, setView] = useState<View>('signin');
   const [step, setStep] = useState<SignInStep>('email');
+
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [code, setCode] = useState('');
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -80,7 +93,7 @@ export default function SignInPage() {
     setCode('');
   }
 
-  /** Returns true (and shows the errors) if any field failed validation. */
+  /** Returns true and displays errors if any field fails validation. */
   function hasErrors(found: Record<string, string | null>): boolean {
     setErrors(found);
     return Object.values(found).some(Boolean);
@@ -93,11 +106,15 @@ export default function SignInPage() {
   ) {
     setBusy(true);
     setError(null);
+
     try {
       const result = await call();
-      if (result.ok === true) onOk(result.data);
-      else if (result.ok === false && !onFail?.(result.error))
+
+      if (result.ok === true) {
+        onOk(result.data);
+      } else if (result.ok === false && !onFail?.(result.error)) {
         setError(result.error.message);
+      }
     } catch {
       setError('Something went wrong. Please try again.');
     } finally {
@@ -108,21 +125,29 @@ export default function SignInPage() {
   function submitSignIn(e: FormEvent) {
     e.preventDefault();
 
+    if (busy) return;
+
     if (step === 'email') {
       if (hasErrors({ email: validateEmail(email) })) return;
+
       setError(null);
       setNotice(null);
       setStep('password');
       return;
     }
 
-    if (hasErrors({ password: password ? null : 'Enter your password.' }))
+    if (hasErrors({
+      password: password ? null : 'Enter your password.',
+    })) {
       return;
+    }
+
     void run(
       () => auth.signIn({ email, password }),
       onSignedIn,
       (failure) => {
         if (failure.code !== 'email_not_verified') return false;
+
         go('verify', failure.message);
         return true;
       },
@@ -131,6 +156,9 @@ export default function SignInPage() {
 
   function submitRegister(e: FormEvent) {
     e.preventDefault();
+
+    if (busy) return;
+
     if (
       hasErrors({
         username: validateUsername(username),
@@ -141,6 +169,7 @@ export default function SignInPage() {
     ) {
       return;
     }
+
     void run(
       () => auth.register({ username, email, password }),
       () => go('verify', 'We sent a 6-digit code to {email}.'),
@@ -149,12 +178,17 @@ export default function SignInPage() {
 
   function submitVerify(e: FormEvent) {
     e.preventDefault();
+
+    if (busy) return;
+
     if (
       hasErrors({
         code: isVerificationCode(code) ? null : 'Enter the 6-digit code.',
       })
-    )
+    ) {
       return;
+    }
+
     void run(
       () => auth.verifyEmail({ email, code }),
       () => go('signin', 'Email verified. You can now sign in.'),
@@ -163,7 +197,11 @@ export default function SignInPage() {
 
   function submitForgot(e: FormEvent) {
     e.preventDefault();
+
+    if (busy) return;
+
     if (hasErrors({ email: validateEmail(email) })) return;
+
     void run(
       () => auth.requestPasswordReset({ email }),
       () =>
@@ -176,6 +214,9 @@ export default function SignInPage() {
 
   function submitReset(e: FormEvent) {
     e.preventDefault();
+
+    if (busy) return;
+
     if (
       hasErrors({
         code: isVerificationCode(code) ? null : 'Enter the 6-digit code.',
@@ -185,6 +226,7 @@ export default function SignInPage() {
     ) {
       return;
     }
+
     void run(
       () => auth.resetPassword({ email, code, password }),
       () => go('signin', 'Password updated. Sign in with your new password.'),
@@ -214,7 +256,8 @@ export default function SignInPage() {
     />
   );
 
-  const submitLabel = (idle: string) => t(busy ? 'Please wait…' : idle);
+  const submitLabel = (idle: string) =>
+    t(busy ? 'Please wait…' : idle);
 
   return (
     <main className="auth">
@@ -226,13 +269,18 @@ export default function SignInPage() {
             alt="Twilight"
             draggable={false}
           />
-          <h1 className="auth__title">{t(TITLES[view])}</h1>
+
+          <h1 className="auth__title">
+            {t(TITLES[view])}
+          </h1>
         </header>
+
         {notice && (
           <p className="alert alert--ok" role="status">
             {t(notice).replace('{email}', email.trim())}
           </p>
         )}
+
         {error && (
           <p className="alert alert--error" role="alert">
             {t(error)}
@@ -240,7 +288,11 @@ export default function SignInPage() {
         )}
 
         {view === 'signin' && (
-          <form className="auth__fields" onSubmit={submitSignIn} noValidate>
+          <form
+            className="auth__fields"
+            onSubmit={submitSignIn}
+            noValidate
+          >
             {step === 'email' ? (
               <Field
                 label="Email"
@@ -254,10 +306,14 @@ export default function SignInPage() {
             ) : (
               <>
                 <div className="auth__identity">
-                  <span className="auth__identity-email">{email.trim()}</span>
+                  <span className="auth__identity-email">
+                    {email.trim()}
+                  </span>
+
                   <button
                     type="button"
                     className="link"
+                    disabled={busy}
                     onClick={() => {
                       setStep('email');
                       setPassword('');
@@ -268,6 +324,7 @@ export default function SignInPage() {
                     {t('Change')}
                   </button>
                 </div>
+
                 <Field
                   label="Password"
                   type="password"
@@ -280,8 +337,14 @@ export default function SignInPage() {
               </>
             )}
 
-            <button type="submit" className="btn btn--primary" disabled={busy}>
-              {step === 'email' ? t('Continue') : submitLabel('Sign in')}
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={busy}
+            >
+              {step === 'email'
+                ? t('Continue')
+                : submitLabel('Sign in')}
             </button>
 
             <div className="auth__links auth__links--center">
@@ -289,16 +352,19 @@ export default function SignInPage() {
                 <button
                   type="button"
                   className="link"
+                  disabled={busy}
                   onClick={() => go('forgot')}
                 >
                   {t('Forgot password?')}
                 </button>
               )}
+
               <span className="muted">
                 {t('New here?')}{' '}
                 <button
                   type="button"
                   className="link"
+                  disabled={busy}
                   onClick={() => go('register')}
                 >
                   {t('Create an account')}
@@ -309,7 +375,11 @@ export default function SignInPage() {
         )}
 
         {view === 'register' && (
-          <form className="auth__fields" onSubmit={submitRegister} noValidate>
+          <form
+            className="auth__fields"
+            onSubmit={submitRegister}
+            noValidate
+          >
             <Field
               label="Username"
               autoComplete="username"
@@ -317,7 +387,9 @@ export default function SignInPage() {
               error={errors['username']}
               onChange={(e) => setUsername(e.target.value)}
             />
+
             {emailField}
+
             <div className="auth__row">
               <Field
                 label="Password"
@@ -327,6 +399,7 @@ export default function SignInPage() {
                 error={errors['password']}
                 onChange={(e) => setPassword(e.target.value)}
               />
+
               <Field
                 label="Confirm password"
                 type="password"
@@ -336,13 +409,20 @@ export default function SignInPage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
-            <button type="submit" className="btn btn--primary" disabled={busy}>
+
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={busy}
+            >
               {submitLabel('Create account')}
             </button>
+
             <div className="auth__links auth__links--center">
               <button
                 type="button"
                 className="link"
+                disabled={busy}
                 onClick={() => go('signin')}
               >
                 {t('Already have an account? Sign in')}
@@ -352,16 +432,27 @@ export default function SignInPage() {
         )}
 
         {view === 'verify' && (
-          <form className="auth__fields" onSubmit={submitVerify} noValidate>
+          <form
+            className="auth__fields"
+            onSubmit={submitVerify}
+            noValidate
+          >
             {emailField}
             {codeField}
-            <button type="submit" className="btn btn--primary" disabled={busy}>
+
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={busy}
+            >
               {submitLabel('Verify email')}
             </button>
+
             <div className="auth__links auth__links--center">
               <button
                 type="button"
                 className="link"
+                disabled={busy}
                 onClick={() => go('signin')}
               >
                 {t('Back to sign in')}
@@ -371,18 +462,30 @@ export default function SignInPage() {
         )}
 
         {view === 'forgot' && (
-          <form className="auth__fields" onSubmit={submitForgot} noValidate>
+          <form
+            className="auth__fields"
+            onSubmit={submitForgot}
+            noValidate
+          >
             <p className="auth__lead">
               {t('Enter your email and we will send you a reset code.')}
             </p>
+
             {emailField}
-            <button type="submit" className="btn btn--primary" disabled={busy}>
+
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={busy}
+            >
               {submitLabel('Send code')}
             </button>
+
             <div className="auth__links auth__links--center">
               <button
                 type="button"
                 className="link"
+                disabled={busy}
                 onClick={() => go('signin')}
               >
                 {t('Back to sign in')}
@@ -392,9 +495,14 @@ export default function SignInPage() {
         )}
 
         {view === 'reset' && (
-          <form className="auth__fields" onSubmit={submitReset} noValidate>
+          <form
+            className="auth__fields"
+            onSubmit={submitReset}
+            noValidate
+          >
             {emailField}
             {codeField}
+
             <div className="auth__row">
               <Field
                 label="New password"
@@ -404,6 +512,7 @@ export default function SignInPage() {
                 error={errors['password']}
                 onChange={(e) => setPassword(e.target.value)}
               />
+
               <Field
                 label="Confirm new password"
                 type="password"
@@ -413,13 +522,20 @@ export default function SignInPage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
-            <button type="submit" className="btn btn--primary" disabled={busy}>
+
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={busy}
+            >
               {submitLabel('Update password')}
             </button>
+
             <div className="auth__links auth__links--center">
               <button
                 type="button"
                 className="link"
+                disabled={busy}
                 onClick={() => go('signin')}
               >
                 {t('Back to sign in')}

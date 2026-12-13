@@ -1,9 +1,90 @@
+
 'use client';
-import { createContext, useContext, useEffect, useState } from 'react';
 
-export const LANGS = ['English', 'Español', 'Français', 'Deutsch', '日本語'];
-const CODES = ['en', 'es', 'fr', 'de', 'ja'];
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 
+type Language = {
+  name: string;
+  code: string;
+  dir?: 'ltr' | 'rtl';
+};
+
+// All 60 supported language options.
+export const LANGUAGES: Language[] = [
+  { name: 'English', code: 'en' },
+  { name: 'Español', code: 'es' },
+  { name: 'Français', code: 'fr' },
+  { name: 'Deutsch', code: 'de' },
+  { name: '日本語', code: 'ja' },
+  { name: 'Português', code: 'pt' },
+  { name: 'Italiano', code: 'it' },
+  { name: 'Nederlands', code: 'nl' },
+  { name: 'Polski', code: 'pl' },
+  { name: 'Русский', code: 'ru' },
+  { name: 'Українська', code: 'uk' },
+  { name: 'Svenska', code: 'sv' },
+  { name: 'Norsk', code: 'nb' },
+  { name: 'Dansk', code: 'da' },
+  { name: 'Suomi', code: 'fi' },
+  { name: 'Ελληνικά', code: 'el' },
+  { name: 'Čeština', code: 'cs' },
+  { name: 'Slovenčina', code: 'sk' },
+  { name: 'Magyar', code: 'hu' },
+  { name: 'Română', code: 'ro' },
+  { name: 'Български', code: 'bg' },
+  { name: 'Hrvatski', code: 'hr' },
+  { name: 'Српски', code: 'sr' },
+  { name: 'Slovenščina', code: 'sl' },
+  { name: 'Türkçe', code: 'tr' },
+  { name: 'Íslenska', code: 'is' },
+  { name: 'Eesti', code: 'et' },
+  { name: 'Latviešu', code: 'lv' },
+  { name: 'Lietuvių', code: 'lt' },
+  { name: 'Gaeilge', code: 'ga' },
+  { name: '简体中文', code: 'zh-CN' },
+  { name: '繁體中文', code: 'zh-TW' },
+  { name: '한국어', code: 'ko' },
+  { name: 'हिन्दी', code: 'hi' },
+  { name: 'বাংলা', code: 'bn' },
+  { name: 'اردو', code: 'ur', dir: 'rtl' },
+  { name: 'العربية', code: 'ar', dir: 'rtl' },
+  { name: 'ไทย', code: 'th' },
+  { name: 'Tiếng Việt', code: 'vi' },
+  { name: 'Bahasa Indonesia', code: 'id' },
+  { name: 'Bahasa Melayu', code: 'ms' },
+  { name: 'Filipino', code: 'fil' },
+  { name: 'தமிழ்', code: 'ta' },
+  { name: 'తెలుగు', code: 'te' },
+  { name: 'मराठी', code: 'mr' },
+  { name: 'فارسی', code: 'fa', dir: 'rtl' },
+  { name: 'עברית', code: 'he', dir: 'rtl' },
+  { name: 'Kiswahili', code: 'sw' },
+  { name: 'Afrikaans', code: 'af' },
+  { name: 'አማርኛ', code: 'am' },
+  { name: 'नेपाली', code: 'ne' },
+  { name: 'ਪੰਜਾਬੀ', code: 'pa' },
+  { name: 'ગુજરાતી', code: 'gu' },
+  { name: 'ಕನ್ನಡ', code: 'kn' },
+  { name: 'မြန်မာ', code: 'my' },
+  { name: 'ខ្មែរ', code: 'km' },
+  { name: 'ລາວ', code: 'lo' },
+  { name: 'Монгол', code: 'mn' },
+  { name: 'Қазақша', code: 'kk' },
+  { name: 'Oʻzbek', code: 'uz' },
+];
+
+// Keep this export so existing components using LANGS continue working.
+export const LANGS = LANGUAGES.map((language) => language.name);
+
+const CODES = LANGUAGES.map((language) => language.code);
+
+// Existing translations:
 // English | Spanish | French | German | Japanese
 const ROWS = `
 Download|Descargar|Télécharger|Herunterladen|ダウンロード
@@ -13,7 +94,7 @@ Sign in|Iniciar sesión|Se connecter|Anmelden|ログイン
 Sign Out|Cerrar sesión|Se déconnecter|Abmelden|ログアウト
 Account|Cuenta|Compte|Konto|アカウント
 Language|Idioma|Langue|Sprache|言語
-Store coming soon|Tienda próximamente|Boutique bientôt disponible|Store kommt bald|ストアは近日公開
+Store coming soon|Tienda próximamente|Boutique bientôt disponible|Shop kommt bald|ストアは近日公開
 We’re getting everything ready. Check back soon.|Lo estamos preparando todo. Vuelve pronto.|Nous préparons tout. Revenez bientôt.|Wir bereiten alles vor. Schau bald wieder vorbei.|準備中です。またすぐにご確認ください。
 Sign in to Twilight|Inicia sesión en Twilight|Connexion à Twilight|Bei Twilight anmelden|Twilightにログイン
 Create your account|Crea tu cuenta|Créez votre compte|Erstelle dein Konto|アカウントを作成
@@ -60,24 +141,138 @@ An account with that email already exists.|Ya existe una cuenta con ese correo.|
 That username is taken.|Ese nombre de usuario ya existe.|Ce nom d’utilisateur est déjà pris.|Benutzername bereits vergeben.|そのユーザー名は使われています。
 That code is incorrect or has expired.|El código es incorrecto o ha caducado.|Code incorrect ou expiré.|Code falsch oder abgelaufen.|コードが違うか、期限切れです。
 Too many attempts. Please wait and try again.|Demasiados intentos. Espera un momento.|Trop de tentatives. Patientez.|Zu viele Versuche. Bitte warten.|試行回数が多すぎます。しばらくお待ちください。
-`.trim().split('\n').map((r) => r.split('|'));
+`
+  .trim()
+  .split('\n')
+  .map((row) => row.split('|'));
 
-const Ctx = createContext({ lang: 0, setLang: (_: number) => {}, t: (s: string) => s });
+// Translation columns in ROWS are indexed by these language codes.
+const TRANSLATED_CODES = ['en', 'es', 'fr', 'de', 'ja'];
+
+const translations = new Map<string, string[]>(
+  ROWS.map((row) => [row[0], row]),
+);
+
+type LanguageContext = {
+  lang: number;
+  setLang: (index: number) => void;
+  t: (text: string) => string;
+};
+
+const Ctx = createContext<LanguageContext>({
+  lang: 0,
+  setLang: () => {},
+  t: (text) => text,
+});
+
 export const useT = () => useContext(Ctx);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+function getSystemLanguageIndex(): number {
+  if (typeof navigator === 'undefined') return 0;
+
+  const browserLanguages = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+
+  for (const browserLanguage of browserLanguages) {
+    const normalized = browserLanguage.toLowerCase();
+
+    // Handle Chinese variants separately.
+    if (normalized.startsWith('zh-tw') || normalized.startsWith('zh-hk')) {
+      return CODES.indexOf('zh-TW');
+    }
+
+    if (normalized.startsWith('zh')) {
+      return CODES.indexOf('zh-CN');
+    }
+
+    const exactIndex = CODES.findIndex(
+      (code) => code.toLowerCase() === normalized,
+    );
+
+    if (exactIndex !== -1) return exactIndex;
+
+    const baseCode = normalized.split('-')[0];
+    const baseIndex = CODES.findIndex(
+      (code) => code.toLowerCase() === baseCode,
+    );
+
+    if (baseIndex !== -1) return baseIndex;
+  }
+
+  return 0;
+}
+
+export function LanguageProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const [lang, set] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
   useEffect(() => {
+    let initialIndex = 0;
+
     try {
-      const i = CODES.indexOf(localStorage.getItem('lang') ?? '');
-      if (i > 0) set(i);
-    } catch {}
+      const savedCode = localStorage.getItem('lang');
+
+      if (savedCode) {
+        const savedIndex = CODES.indexOf(savedCode);
+
+        if (savedIndex !== -1) {
+          initialIndex = savedIndex;
+        } else {
+          initialIndex = getSystemLanguageIndex();
+        }
+      } else {
+        initialIndex = getSystemLanguageIndex();
+      }
+    } catch {
+      initialIndex = getSystemLanguageIndex();
+    }
+
+    set(initialIndex);
+    setLoaded(true);
   }, []);
-  useEffect(() => { document.documentElement.lang = CODES[lang]; }, [lang]);
-  const setLang = (i: number) => {
-    set(i);
-    try { localStorage.setItem('lang', CODES[i]); } catch {}
+
+  useEffect(() => {
+    const selectedLanguage = LANGUAGES[lang] ?? LANGUAGES[0];
+
+    document.documentElement.lang = selectedLanguage.code;
+    document.documentElement.dir = selectedLanguage.dir ?? 'ltr';
+  }, [lang]);
+
+  const setLang = (index: number) => {
+    if (!Number.isInteger(index) || index < 0 || index >= LANGUAGES.length) {
+      return;
+    }
+
+    set(index);
+
+    try {
+      localStorage.setItem('lang', CODES[index]);
+    } catch {
+      // Language selection still works if localStorage is unavailable.
+    }
   };
-  const t = (s: string) => ROWS.find((r) => r[0] === s)?.[lang] ?? s;
-  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
+
+  const t = (text: string): string => {
+    const row = translations.get(text);
+
+    if (!row) return text;
+
+    const selectedCode = CODES[lang] ?? 'en';
+    const columnIndex = TRANSLATED_CODES.indexOf(selectedCode);
+
+    if (columnIndex === -1) return row[0] || text;
+
+    return row[columnIndex] || row[0] || text;
+  };
+
+  return (
+    <Ctx.Provider value={{ lang, setLang, t }}>
+      {children}
+    </Ctx.Provider>
+  );
 }
