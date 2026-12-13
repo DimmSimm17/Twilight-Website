@@ -16,3 +16,16 @@
 .danger { border-color: var(--danger); }
 .msg { color: var(--tw-blue); }
 @media (max-width: 700px) { .acct { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .acct nav { position: static; } }
+.locked { display: flex; gap: 0.5rem; }
+.acct .card .locked button { white-space: nowrap; background: var(--tw-purple); color: var(--bg); }
+.acct dialog { width: min(440px, calc(100% - 2rem)); padding: 1.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-top: 2px solid var(--tw-purple); border-radius: 10px; }
+.acct dialog::backdrop { background: rgb(0 0 0 / 70%); }
+.modal { display: flex; flex-direction: column; gap: 0.9rem; }
+.modal h2, .modal p { margin: 0; }
+.modal label { display: flex; flex-direction: column; gap: 0.35rem; }
+.modal input { height: 44px; padding: 0 0.8rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: inherit; }
+.modal .check { flex-direction: row; align-items: center; }
+.modal .check input { width: 20px; height: 20px; flex: none; }
+.actions { display: flex; gap: 0.75rem; }
+.actions button { flex: 1; }
+.acct .actions .primary { background: var(--tw-purple); color: var(--bg); }
