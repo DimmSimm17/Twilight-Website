@@ -8,6 +8,8 @@ import { LANGS, useT } from '../lib/i18n';
 // The launcher installer's address, set in Vercel.
 const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL;
 
+const STORE_URL = 'https://store.twilightlauncher.com';
+
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
@@ -35,6 +37,20 @@ export default function Header() {
   const toggle = (m: 'lang' | 'user') => setOpen(open === m ? null : m);
 
   return (
+    <>
+    <nav className="nav">
+      <div className="nav__brand">
+        <button className="top__btn" aria-label="Twilight menu">
+          <img src="/logo.png" alt="" width="64" height="32" />
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div className="nav__drop">
+          <strong>{t('Discover')}</strong>
+          <a href={STORE_URL}>Twilight Games Store</a>
+        </div>
+      </div>
+      <a className="nav__store" href={STORE_URL}>{t('Store')}</a>
+    </nav>
     <header className="top">
       <div className="top__item">
         <button className="top__btn" aria-label={t('Language')} aria-expanded={open === 'lang'} onClick={() => toggle('lang')}>
@@ -79,5 +95,6 @@ export default function Header() {
         <button className="top__signin" disabled title="Coming soon">{t('Download')}</button>
       )}
     </header>
+    </>
   );
 }

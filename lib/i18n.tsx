@@ -7,6 +7,8 @@ const CODES = ['en', 'es', 'fr', 'de', 'ja'];
 // English | Spanish | French | German | Japanese
 const ROWS = `
 Download|Descargar|Télécharger|Herunterladen|ダウンロード
+Store|Tienda|Boutique|Store|ストア
+Discover|Descubrir|Découvrir|Entdecken|見つける
 Sign in|Iniciar sesión|Se connecter|Anmelden|ログイン
 Sign Out|Cerrar sesión|Se déconnecter|Abmelden|ログアウト
 Account|Cuenta|Compte|Konto|アカウント
