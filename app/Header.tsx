@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { auth, type AuthUser } from '../lib/auth';
+import { auth } from '../lib/auth';
 import { LANGS, useT } from '../lib/i18n';
 
 // The launcher installer's address, set in Vercel.
@@ -11,10 +11,14 @@ const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL;
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const [user, setUser] = useState<{ username: string } | null | undefined>(undefined); // undefined = still checking
   const [open, setOpen] = useState<'lang' | 'user' | null>(null);
 
-  useEffect(() => { setOpen(null); void auth.getUser().then(setUser); }, [path]);
+  useEffect(() => { setOpen(null);
+    const known = auth.remembered();
+    if (known) setUser(known);
+    void auth.getUser().then(setUser);
+  }, [path]);
   useEffect(() => {
     const close = (e: Event) => {
       if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest('.top'))
@@ -64,6 +68,8 @@ export default function Header() {
             </div>
           )}
         </div>
+      ) : user === undefined ? (
+        <span className="top__wait" aria-hidden="true" />
       ) : (
         <Link className="top__signin" href="/signin">{t('Sign in')}</Link>
       )}

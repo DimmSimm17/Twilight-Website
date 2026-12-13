@@ -14,25 +14,42 @@ async function post<T>(action: string, body: object, pick: (d: any) => T): Promi
 }
 
 const none = () => null;
+
+// Only the display name is remembered, so the header can show it instantly on the next visit.
+function remember(user: AuthUser | null) {
+  try {
+    if (user) localStorage.setItem('tw_user', JSON.stringify({ username: user.username }));
+    else localStorage.removeItem('tw_user');
+  } catch {}
+  return user;
+}
 let current: Promise<AuthUser | null> | null = null;
 
 export const auth = {
   signIn: async (p: { email: string; password: string }) => {
     const r = await post('sign-in', p, (d) => d.user as AuthUser);
-    if (r.ok === true) current = Promise.resolve(r.data);
+    if (r.ok === true) current = Promise.resolve(remember(r.data));
     return r;
   },
   register: (p: { username: string; email: string; password: string }) => post('register', p, none),
   verifyEmail: (p: { email: string; code: string }) => post('verify-email', p, none),
   requestPasswordReset: (p: { email: string }) => post('request-reset', p, none),
   resetPassword: (p: { email: string; code: string; password: string }) => post('reset-password', p, none),
+  remembered: (): { username: string } | null => {
+    try {
+      return JSON.parse(localStorage.getItem('tw_user') ?? 'null');
+    } catch {
+      return null;
+    }
+  },
   // Shared, so the header and account page don't refresh the token twice.
   getUser: () =>
     (current ??= post('refresh', {}, (d) => d.user as AuthUser)
-      .then((r) => (r.ok === true ? r.data : null))
+      .then((r) => remember(r.ok === true ? r.data : null))
       .catch(() => null)),
   signOut: async () => {
     await post('sign-out', {}, none).catch(() => undefined);
     current = null;
+    remember(null);
   },
 };

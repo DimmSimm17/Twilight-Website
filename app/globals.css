@@ -89,3 +89,4 @@ h1 {
 .menu > * { padding: 0.65rem 0.8rem; background: none; border: 0; border-radius: var(--radius); color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .menu > :hover, .menu > [aria-current] { background: var(--border); }
 button.top__signin { border: 0; font: inherit; font-weight: 600; opacity: 0.55; }
+.top__wait { width: 96px; height: 40px; }
