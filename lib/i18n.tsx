@@ -47,7 +47,7 @@ Email verified. You can now sign in.|Correo verificado. Ya puedes iniciar sesió
 Password updated. Sign in with your new password.|Contraseña actualizada. Inicia sesión con ella.|Mot de passe mis à jour. Connectez-vous.|Passwort aktualisiert. Melde dich damit an.|パスワードを更新しました。ログインしてください。
 Something went wrong. Please try again.|Algo salió mal. Inténtalo de nuevo.|Une erreur s’est produite. Réessayez.|Etwas ist schiefgelaufen. Versuche es erneut.|問題が発生しました。もう一度お試しください。
 Website accounts are not available yet.|Las cuentas web aún no están disponibles.|Les comptes web ne sont pas encore disponibles.|Website-Konten sind noch nicht verfügbar.|ウェブのアカウントはまだ利用できません。
-Use 3 to 20 letters, numbers or underscores.|Usa de 3 a 20 letras, números o guiones bajos.|Utilisez 3 à 20 lettres, chiffres ou tirets bas.|Nutze 3–20 Buchstaben, Zahlen oder Unterstriche.|3〜20文字の英数字か_を使ってください。
+Use 3 to 20 letters, numbers, underscores or single spaces.|Usa de 3 a 20 letras, números, guiones bajos o espacios simples.|Utilisez 3 à 20 lettres, chiffres, tirets bas ou espaces simples.|Nutze 3–20 Buchstaben, Zahlen, Unterstriche oder einzelne Leerzeichen.|3〜20文字の英数字、_、半角スペース（連続不可）を使ってください。
 Use at least 10 characters.|Usa al menos 10 caracteres.|Utilisez au moins 10 caractères.|Mindestens 10 Zeichen.|10文字以上で入力してください。
 Use 128 characters or fewer.|Usa 128 caracteres como máximo.|128 caractères maximum.|Höchstens 128 Zeichen.|128文字以内で入力してください。
 Enter your email address.|Escribe tu correo.|Saisissez votre adresse e-mail.|Gib deine E-Mail-Adresse ein.|メールアドレスを入力してください。

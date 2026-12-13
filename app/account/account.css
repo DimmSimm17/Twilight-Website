@@ -1,0 +1,18 @@
+.acct { display: grid; grid-template-columns: 230px minmax(0, 680px); justify-content: center; align-content: start; gap: 2.5rem; padding: 6rem 1.25rem 3rem; }
+.acct h1 { margin: 0 0 1.25rem; font-size: 2rem; }
+.acct h2 { margin: 0; font-size: 1.1rem; }
+.acct nav { display: flex; flex-direction: column; gap: 0.25rem; align-self: start; position: sticky; top: 2rem; }
+.acct nav strong { padding: 0 0.9rem 0.75rem; font-size: 1.2rem; }
+.acct nav button { text-align: left; background: none; border: 0; border-left: 3px solid transparent; border-radius: 0; color: var(--text-muted); }
+.acct nav button[aria-current] { border-color: var(--tw-purple); color: var(--text); background: var(--surface); }
+.acct button { padding: 0.65rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--border); color: var(--text); font: inherit; cursor: pointer; }
+.acct button:disabled { opacity: 0.55; cursor: default; }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; margin-bottom: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.card p { margin: 0; color: var(--text-muted); }
+.card label { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; font-size: 0.85rem; color: var(--text-muted); }
+.card input { width: 100%; height: 42px; padding: 0 0.8rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: inherit; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; width: 100%; }
+.row { flex-direction: row; align-items: center; justify-content: space-between; }
+.danger { border-color: var(--danger); }
+.msg { color: var(--tw-blue); }
+@media (max-width: 700px) { .acct { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .acct nav { position: static; } }

@@ -8,8 +8,9 @@ export function validateEmail(value: string): string | null {
 }
 
 export function validateUsername(value: string): string | null {
-  if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) {
-    return 'Use 3 to 20 letters, numbers or underscores.';
+  // Single spaces are allowed between words, not at the start or end.
+  if (!/^(?=.{3,20}$)[A-Za-z0-9_]+( [A-Za-z0-9_]+)*$/.test(value)) {
+    return 'Use 3 to 20 letters, numbers, underscores or single spaces.';
   }
   return null;
 }

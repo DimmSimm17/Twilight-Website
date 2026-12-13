@@ -1,7 +1,7 @@
 -- Run once in Supabase: SQL Editor > New query > paste > Run.
 create table public.profiles (
   id uuid primary key references auth.users on delete cascade,
-  username text not null check (username ~ '^[A-Za-z0-9_]{3,20}$')
+  username text not null check (char_length(username) between 3 and 20 and username ~ '^[A-Za-z0-9_]+( [A-Za-z0-9_]+)*$')
 );
 create unique index profiles_username_key on public.profiles (lower(username));
 alter table public.profiles enable row level security;
