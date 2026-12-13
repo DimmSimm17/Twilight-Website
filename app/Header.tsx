@@ -5,6 +5,9 @@ import { useEffect, useState } from 'react';
 import { auth, type AuthUser } from '../lib/auth';
 import { LANGS, useT } from '../lib/i18n';
 
+// The launcher installer's address, set in Vercel.
+const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL;
+
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
@@ -63,6 +66,11 @@ export default function Header() {
         </div>
       ) : (
         <Link className="top__signin" href="/signin">{t('Sign in')}</Link>
+      )}
+      {DOWNLOAD_URL ? (
+        <a className="top__signin" href={DOWNLOAD_URL}>{t('Download')}</a>
+      ) : (
+        <button className="top__signin" disabled title="Coming soon">{t('Download')}</button>
       )}
     </header>
   );

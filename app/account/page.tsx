@@ -4,10 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { auth } from '../../lib/auth';
 import './account.css';
 
-const TABS = ['Settings', 'Linked Accounts', 'Password and Security'];
-const PERSONAL = ['First name', 'Last name', 'Address line 1', 'Address line 2', 'City', 'Region', 'Postal code'];
-const COMPANY = ['Company name', 'VAT number', 'Company address line 1', 'Company address line 2', 'Company city', 'Company region', 'Company postal code'];
-
+const TABS = ['Settings', 'Password and Security'];
 export default function Account() {
   const [tab, setTab] = useState(0);
   const [me, setMe] = useState<any>(undefined);
@@ -42,7 +39,7 @@ export default function Account() {
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (op === 'delete' && f.confirm !== 'DELETE') return setMsg('Type DELETE to confirm.');
-    const data = await call(op === 'details' ? { op, details: { ...me.details, ...f } } : { op, ...f });
+    const data = await call({ op, ...f });
     if (!data) return;
     if (op === 'delete') return window.location.assign('/');
     setMe(data);
@@ -76,14 +73,6 @@ export default function Account() {
     return next > Date.now() ? new Date(next).toLocaleDateString() : '';
   };
 
-  function download() {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(me, null, 2)], { type: 'application/json' }));
-    a.download = 'twilight-account.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
   if (!me)
     return (
       <main className="acct">
@@ -108,15 +97,6 @@ export default function Account() {
       {until && <small>You can change this again on {until}.</small>}
     </label>
   );
-  const details = (title: string, note: string, fields: string[]) => (
-    <form className="card" onSubmit={(e) => submit(e, 'details')}>
-      <h2>{title}</h2>
-      <p>{note}</p>
-      <div className="grid">{fields.map((x) => input(x, x, 'text', me.details[x]))}</div>
-      <button disabled={busy}>Save changes</button>
-    </form>
-  );
-
   return (
     <main className="acct">
       <nav>
@@ -136,13 +116,6 @@ export default function Account() {
               {locked('Display name', me.username, 'name', nextChange(me.nameChangedAt, 14))}
               {locked('Email address', me.email, 'email', nextChange(me.emailChangedAt, 90))}
             </section>
-            {details('Personal details', 'Private. Other players can’t see these.', PERSONAL)}
-            {details('Company', 'Optional, for business receipts.', COMPANY)}
-            <section className="card">
-              <h2>Download account data</h2>
-              <p>Get a copy of your account details as a file.</p>
-              <button onClick={download}>Download</button>
-            </section>
             <form className="card danger" onSubmit={(e) => submit(e, 'delete')}>
               <h2>Delete account</h2>
               <p>This permanently deletes your account straight away. It can’t be undone.</p>
@@ -151,13 +124,7 @@ export default function Account() {
             </form>
           </>
         )}
-        {tab === 1 && ['Google', 'Discord', 'Xbox', 'GitHub', 'Apple'].map((name) => (
-          <section className="card row" key={name}>
-            <h2>{name}</h2>
-            <button disabled>Coming soon</button>
-          </section>
-        ))}
-        {tab === 2 && (
+        {tab === 1 && (
           <>
             <form className="card" onSubmit={(e) => submit(e, 'password')}>
               <h2>Change password</h2>
