@@ -1,8 +1,25 @@
-// Stand-in rules. Replace with the launcher's shared/validation file so both match.
-export const validateEmail = (v: string) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? null : 'Enter a valid email address.';
-export const validateUsername = (v: string) =>
-  /^[A-Za-z0-9_]{3,20}$/.test(v.trim()) ? null : 'Use 3–20 letters, numbers or underscores.';
-export const validatePassword = (v: string) =>
-  v.length >= 8 ? null : 'Use at least 8 characters.';
-export const isVerificationCode = (v: string) => /^\d{6}$/.test(v);
+export function validateEmail(value: string): string | null {
+  const email = value.trim();
+  if (!email) return 'Enter your email address.';
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return 'Enter a valid email address.';
+  }
+  return null;
+}
+
+export function validateUsername(value: string): string | null {
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) {
+    return 'Use 3 to 20 letters, numbers or underscores.';
+  }
+  return null;
+}
+
+export function validatePassword(value: string): string | null {
+  if (value.length < 10) return 'Use at least 10 characters.';
+  if (value.length > 128) return 'Use 128 characters or fewer.';
+  return null;
+}
+
+export function isVerificationCode(value: string): boolean {
+  return /^\d{6}$/.test(value);
+}

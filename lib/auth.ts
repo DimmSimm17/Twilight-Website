@@ -1,33 +1,38 @@
-// The one place the website talks to your account system.
-// It must use the SAME backend as the launcher so accounts are shared.
-// Not connected yet: every call returns an error and no account is created.
-
+// The website's side of the shared account API in app/v1/auth.
 export interface AuthUser { id: string; username: string; email: string }
 export interface AuthFailure { code: string; message: string }
 export type Result<T> = { ok: true; data: T } | { ok: false; error: AuthFailure };
 
-async function notConnected<T>(): Promise<Result<T>> {
-  return {
-    ok: false,
-    error: { code: 'not_connected', message: 'Website accounts are not available yet.' },
-  };
+async function post<T>(action: string, body: object, pick: (d: any) => T): Promise<Result<T>> {
+  const res = await fetch(`/v1/auth/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-web': '1' },
+    body: JSON.stringify(body),
+  });
+  const data: any = await res.json();
+  return res.ok ? { ok: true, data: pick(data) } : { ok: false, error: data.error };
 }
 
-const calls = {
-  signIn: (_: { email: string; password: string }) => notConnected<AuthUser>(),
-  register: (_: { username: string; email: string; password: string }) => notConnected<null>(),
-  verifyEmail: (_: { email: string; code: string }) => notConnected<null>(),
-  requestPasswordReset: (_: { email: string }) => notConnected<null>(),
-  resetPassword: (_: { email: string; code: string; password: string }) => notConnected<null>(),
-};
-// To preview the signed-in menu with `npm run dev`, add this line to .env.local:
-// NEXT_PUBLIC_PREVIEW_USER=YourName
-let preview =
-  process.env.NODE_ENV === 'development' ? process.env.NEXT_PUBLIC_PREVIEW_USER : undefined;
+const none = () => null;
+let current: Promise<AuthUser | null> | null = null;
 
-export const session = {
-  getUser: async (): Promise<AuthUser | null> =>
-    preview ? { id: 'preview', username: preview, email: 'preview@example.com' } : null,
-  signOut: async () => { preview = undefined; },
+export const auth = {
+  signIn: async (p: { email: string; password: string }) => {
+    const r = await post('sign-in', p, (d) => d.user as AuthUser);
+    if (r.ok === true) current = Promise.resolve(r.data);
+    return r;
+  },
+  register: (p: { username: string; email: string; password: string }) => post('register', p, none),
+  verifyEmail: (p: { email: string; code: string }) => post('verify-email', p, none),
+  requestPasswordReset: (p: { email: string }) => post('request-reset', p, none),
+  resetPassword: (p: { email: string; code: string; password: string }) => post('reset-password', p, none),
+  // Shared, so the header and account page don't refresh the token twice.
+  getUser: () =>
+    (current ??= post('refresh', {}, (d) => d.user as AuthUser)
+      .then((r) => (r.ok === true ? r.data : null))
+      .catch(() => null)),
+  signOut: async () => {
+    await post('sign-out', {}, none).catch(() => undefined);
+    current = null;
+  },
 };
-export const auth = { ...calls, ...session };
