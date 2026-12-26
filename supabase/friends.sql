@@ -1,48 +1,42 @@
--- Run once in the Supabase SQL Editor (after avatar.sql).
-create table public.friendships (
-  requester uuid not null references public.profiles on delete cascade,
-  addressee uuid not null references public.profiles on delete cascade,
-  accepted boolean not null default false,
-  primary key (requester, addressee),
-  check (requester <> addressee)
-);
--- No policies: the table is only reachable through the functions below.
-alter table public.friendships enable row level security;
-create unique index friendships_pair on public.friendships (least(requester, addressee), greatest(requester, addressee));
+-- Friends for the game. Run in the Supabase SQL Editor after friends.sql, stryke.sql and equipped.sql. Safe to run again.
+-- Uses the same friendships table as the launcher, so both always show the same list.
+-- The game only holds a game token, so this does what friend_list/friend_add/friend_accept/friend_remove do,
+-- but finds the account from the token instead of from a website sign-in.
 
-create function public.friend_list() returns table (id uuid, username text, avatar text, status text)
-language sql security definer set search_path = '' as $$
-  select p.id, p.username, p.avatar,
-    case when f.accepted then 'friend' when f.requester = auth.uid() then 'outgoing' else 'incoming' end
-  from public.friendships f
-  join public.profiles p on p.id = case when f.requester = auth.uid() then f.addressee else f.requester end
-  where auth.uid() in (f.requester, f.addressee)
-  order by lower(p.username);
-$$;
-
-create function public.friend_add(name text) returns text
+create or replace function public.stryke_friends(token text, p_op text default 'list', p_name text default null, p_id uuid default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare other uuid;
+declare who uuid; other uuid; msg text := '';
 begin
-  select id into other from public.profiles where lower(username) = lower(name);
-  if other is null then return 'No player has that name.'; end if;
-  if other = auth.uid() then return 'That’s you.'; end if;
-  if (select count(*) from public.friendships where requester = auth.uid() and not accepted) >= 50 then
-    return 'You have too many pending requests.';
-  end if;
-  -- If they already asked you, this accepts it.
-  update public.friendships set accepted = true where requester = other and addressee = auth.uid();
-  if not found then
-    insert into public.friendships (requester, addressee) values (auth.uid(), other) on conflict do nothing;
-  end if;
-  return '';
-end $$;
+  select account into who from public.stryke_tokens where hash = sha256(convert_to(token, 'UTF8')) and expires_at > now();
+  if who is null then raise exception 'bad_token'; end if;
 
-create function public.friend_accept(other uuid) returns void language sql security definer set search_path = '' as $$
-  update public.friendships set accepted = true where requester = other and addressee = auth.uid();
-$$;
-create function public.friend_remove(other uuid) returns void language sql security definer set search_path = '' as $$
-  delete from public.friendships where (requester = other and addressee = auth.uid()) or (addressee = other and requester = auth.uid());
-$$;
-revoke execute on function public.friend_list(), public.friend_add(text), public.friend_accept(uuid), public.friend_remove(uuid) from public, anon;
-grant execute on function public.friend_list(), public.friend_add(text), public.friend_accept(uuid), public.friend_remove(uuid) to authenticated;
+  if p_op = 'add' then
+    select id into other from public.profiles where lower(username) = lower(coalesce(p_name, ''));
+    if other is null then msg := 'No player has that name.';
+    elsif other = who then msg := 'That is you.';
+    elsif (select count(*) from public.friendships where requester = who and not accepted) >= 50 then msg := 'You have too many pending requests.';
+    else
+      -- If they already asked you, this accepts it.
+      update public.friendships set accepted = true where requester = other and addressee = who;
+      if not found then
+        insert into public.friendships (requester, addressee) values (who, other) on conflict do nothing;
+      end if;
+    end if;
+  elsif p_op = 'accept' then
+    update public.friendships set accepted = true where requester = p_id and addressee = who;
+  elsif p_op = 'remove' then
+    delete from public.friendships where (requester = p_id and addressee = who) or (addressee = p_id and requester = who);
+  end if;
+
+  return jsonb_build_object('message', msg, 'friends', coalesce((
+    select jsonb_agg(jsonb_build_object('id', x.id, 'username', x.username, 'status', x.status) order by lower(x.username))
+    from (
+      select p.id, p.username,
+        case when f.accepted then 'friend' when f.requester = who then 'outgoing' else 'incoming' end as status
+      from public.friendships f
+      join public.profiles p on p.id = case when f.requester = who then f.addressee else f.requester end
+      where who in (f.requester, f.addressee)
+    ) x), '[]'::jsonb));
+end $$;
+revoke execute on function public.stryke_friends(text, text, text, uuid) from public, anon, authenticated;
+grant execute on function public.stryke_friends(text, text, text, uuid) to anon;

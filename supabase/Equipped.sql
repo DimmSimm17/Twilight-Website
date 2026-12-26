@@ -5,7 +5,7 @@ create table if not exists public.stryke_equipped (
   account uuid not null references auth.users(id) on delete cascade,
   slot    text not null check (slot in ('Outfit','Backpack','Pickaxe','Glider','Trail',
             'Emote 1','Emote 2','Emote 3','Emote 4','Emote 5','Emote 6','Banner','Loading screen')),
-  item    uuid not null references public.stryke_items(id) on delete cascade,
+  item    text not null references public.stryke_items(id) on delete cascade,
   primary key (account, slot)
 );
 -- Row level security on with no policies: nobody can touch it directly, only the function below.
@@ -19,7 +19,7 @@ alter table public.stryke_players add column if not exists banner_color int not 
 drop function if exists public.stryke_equip(text, text, text);
 create or replace function public.stryke_equip(token text, p_slot text default null, p_item text default null, p_color int default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare who uuid; kind text; item_id uuid; msg text := null; ok boolean := true;
+declare who uuid; kind text; item_id text; msg text := null; ok boolean := true;
 begin
   select account into who from public.stryke_tokens where hash = sha256(convert_to(token, 'UTF8')) and expires_at > now();
   if who is null then raise exception 'bad_token'; end if;
