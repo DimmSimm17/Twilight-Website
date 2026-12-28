@@ -422,6 +422,11 @@ summary:focus-visible {
 
 .socials > * {
   display: flex;
+  transition: color 0.15s;
+}
+
+.socials > :hover {
+  color: #fff;
 }
 
 .foot {
