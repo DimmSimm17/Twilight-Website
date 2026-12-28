@@ -1,4 +1,3 @@
-// The game reads and changes the friends list here. It is the same list the launcher shows.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 
@@ -21,7 +20,6 @@ export async function POST(req: NextRequest) {
     const out = await supa('/rest/v1/rpc/stryke_friends', { token, p_op: op, p_name: name, p_id: id });
     return NextResponse.json(out);
   } catch (e: any) {
-    // The database raises bad_token (code P0001) for an expired or unknown token.
     const f = e instanceof Fail ? e : new Fail(500, 'unknown', 'Something went wrong.');
     return NextResponse.json({ error: { code: f.code, message: f.message } }, { status: f.code === 'P0001' ? 401 : f.status });
   }

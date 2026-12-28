@@ -1,4 +1,3 @@
-
 :root {
   color-scheme: dark;
   --bg: #0f1014;
@@ -25,56 +24,26 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.hero {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  text-align: center;
-  position: relative;
-}
-
-.brand {
+h1,
+h2 {
   margin: 0;
-  font-size: 0.85rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-stretch: 88%;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 h1 {
-  margin: 0.4em 0 0;
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
 }
 
-.bar {
-  width: 120px;
-  height: 4px;
-  margin: 1.75rem auto;
-  background: var(--accent);
-  transform: skewX(-24deg);
-}
-
-.sub {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-
-.footer {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 0;
-  right: 0;
-  font-size: 0.8rem;
-  color: #7a7a86;
+h2 {
+  font-size: 1.35rem;
 }
 
 .muted {
@@ -121,14 +90,13 @@ h1 {
 .top__signin {
   display: inline-block;
   padding: 0.55rem 1.1rem;
-  border-radius: var(--radius);
+  border-radius: 8px;
   background: var(--tw-purple);
   color: var(--bg);
   font-weight: 600;
   text-decoration: none;
 }
 
-/* Language and account dropdown */
 .menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -195,6 +163,27 @@ button.top__signin {
   height: 40px;
 }
 
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--tw-blue);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
 .nav {
   position: absolute;
   top: 1rem;
@@ -202,84 +191,217 @@ button.top__signin {
   z-index: 6;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
+  min-height: 40px;
 }
 
-.nav__brand {
-  position: relative;
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
 }
 
-.nav__brand img {
-  object-fit: contain;
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--text);
 }
 
-.nav__drop {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  display: none;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 240px;
-  padding: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.nav__logo img {
+  display: block;
+  width: 72px;
+  height: 36px;
+  object-fit: cover;
+  object-position: 50% 38%;
 }
 
-.nav__brand:hover .nav__drop,
-.nav__brand:focus-within .nav__drop {
-  display: flex;
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  background: var(--tw-purple);
+  color: var(--bg);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
 }
 
-.nav__drop strong {
-  padding: 0 0.6rem 0.25rem;
+.cta:hover {
+  background: #bda6ff;
+}
+
+.soon {
+  min-height: calc(100svh - 72px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 8rem 1.25rem 4rem;
+  text-align: center;
+}
+
+.soon h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+.soon p {
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
   font-size: 1.1rem;
+  line-height: 1.5;
 }
 
-.nav__drop a {
-  padding: 0.6rem;
+.art {
+  overflow: hidden;
   border-radius: var(--radius);
-  color: var(--text);
+}
+
+.art:empty {
+  display: none;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page {
+  min-height: 78svh;
+  padding-block: 7rem 4rem;
+}
+
+.page--text {
+  max-width: 760px;
+}
+
+.lead {
+  margin: 0.75rem 0 2rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  align-content: start;
+  gap: 2rem 4rem;
+  line-height: 1.6;
+}
+
+.detail > div {
+  max-width: 640px;
+}
+
+.detail .art {
+  margin-bottom: 1.5rem;
+}
+
+.detail ul {
+  padding-inline-start: 1.2rem;
+}
+
+.detail li {
+  margin-bottom: 0.4rem;
+}
+
+.buy {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.buy strong {
+  font-size: 1.35rem;
+}
+
+.buy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.faq {
+  border-top: 1px solid var(--border);
+}
+
+.faq summary {
+  padding: 1rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq p {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.contact a {
+  color: var(--tw-blue);
+}
+
+.foot {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.foot a {
+  color: inherit;
   text-decoration: none;
 }
 
-.nav__drop a:hover {
-  background: var(--border);
-}
-
-.nav__store {
+.foot a:hover {
   color: var(--text);
-  font-size: 1.25rem;
-  font-weight: 800;
-  text-decoration: none;
 }
 
-.nav__store:hover {
-  color: var(--tw-purple);
+@media (max-width: 860px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top__name,
+  .top__get {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
-  .top {
-    top: 4.25rem;
+  .nav {
+    top: 3.9rem;
+    gap: 1.25rem;
   }
 
-  .hero {
+  .nav__logo {
+    position: absolute;
+    top: -2.8rem;
+    left: 0;
+  }
+
+  .page {
     padding-top: 8rem;
   }
 
-  .auth {
-    padding-top: 128px;
+  main.auth {
+    padding: 8rem 1rem 2rem;
   }
 
-  .acct {
-    padding-top: 8rem;
+  main.acct {
+    padding-top: 9rem;
   }
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
 }

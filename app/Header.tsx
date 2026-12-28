@@ -5,15 +5,14 @@ import { useEffect, useState } from 'react';
 import { auth } from '../lib/auth';
 import { LANGS, useT } from '../lib/i18n';
 
-// The launcher installer's address, set in Vercel.
 const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL;
 
-const STORE_URL = 'https://store.twilightlauncher.com';
+const LINKS = [['/', 'Store'], ['/support', 'Support']];
 
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<{ username: string; avatar?: string | null } | null | undefined>(undefined); // undefined = still checking
+  const [user, setUser] = useState<{ username: string; avatar?: string | null } | null | undefined>(undefined); 
   const [open, setOpen] = useState<'lang' | 'user' | null>(null);
 
   useEffect(() => { setOpen(null);
@@ -39,17 +38,10 @@ export default function Header() {
   return (
     <>
     <nav className="nav">
-      <div className="nav__brand">
-        <button className="top__btn" aria-label="Twilight menu">
-          <img src="/logo.png" alt="" width="64" height="32" />
-          <span aria-hidden="true">▾</span>
-        </button>
-        <div className="nav__drop">
-          <strong>{t('Discover')}</strong>
-          <a href={STORE_URL}>Twilight Games Store</a>
-        </div>
-      </div>
-      <a className="nav__store" href={STORE_URL}>{t('Store')}</a>
+      <Link className="nav__logo" href="/"><img src="/logo.png" alt="Twilight Games" width="72" height="36" /></Link>
+      {LINKS.map(([href, label]) => (
+        <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{t(label)}</Link>
+      ))}
     </nav>
     <header className="top">
       <div className="top__item">
@@ -73,7 +65,7 @@ export default function Header() {
         <div className="top__item">
           <button className="top__btn" aria-expanded={open === 'user'} onClick={() => toggle('user')}>
             <span className="avatar">{user.avatar ? <img src={user.avatar} alt="" /> : user.username[0]?.toUpperCase()}</span>
-            {user.username}
+            <span className="top__name">{user.username}</span>
           </button>
           {open === 'user' && (
             <div className="menu">
@@ -90,9 +82,9 @@ export default function Header() {
         <Link className="top__signin" href="/signin">{t('Sign in')}</Link>
       )}
       {DOWNLOAD_URL ? (
-        <a className="top__signin" href={DOWNLOAD_URL}>{t('Download')}</a>
+        <a className="top__signin top__get" href={DOWNLOAD_URL}>{t('Download')}</a>
       ) : (
-        <button className="top__signin" disabled title="Coming soon">{t('Download')}</button>
+        <button className="top__signin top__get" disabled title={t('Coming soon')}>{t('Download')}</button>
       )}
     </header>
     </>

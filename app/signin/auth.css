@@ -221,7 +221,6 @@
   }
 }
 
-/* The global h1 styles are for the home page; keep the card title compact. */
 .auth__title {
   letter-spacing: normal;
   line-height: 1.3;

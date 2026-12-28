@@ -1,4 +1,3 @@
-// The website's side of the shared account API in app/v1/auth.
 export interface AuthUser { id: string; username: string; email: string; avatar?: string | null }
 export interface AuthFailure { code: string; message: string }
 export type Result<T> = { ok: true; data: T } | { ok: false; error: AuthFailure };
@@ -15,7 +14,6 @@ async function post<T>(action: string, body: object, pick: (d: any) => T): Promi
 
 const none = () => null;
 
-// Only the display name is remembered, so the header can show it instantly on the next visit.
 function remember(user: AuthUser | null) {
   try {
     if (user) localStorage.setItem('tw_user', JSON.stringify({ username: user.username }));
@@ -42,7 +40,7 @@ export const auth = {
       return null;
     }
   },
-  // Shared, so the header and account page don't refresh the token twice.
+
   getUser: () =>
     (current ??= post('refresh', {}, (d) => d.user as AuthUser)
       .then((r) => remember(r.ok === true ? r.data : null))

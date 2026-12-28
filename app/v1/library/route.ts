@@ -1,5 +1,3 @@
-// Library for the launcher: the games this account owns or was granted, including ones hidden
-// from the store. Needs a Bearer token.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../lib/supabase';
 

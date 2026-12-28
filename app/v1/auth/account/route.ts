@@ -1,4 +1,3 @@
-// Signed-in account actions for the website. Lives under /v1/auth so it receives the session cookie.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 import { validateEmail, validatePassword, validateUsername } from '../../../../lib/validation';
@@ -17,7 +16,7 @@ export async function POST(req: NextRequest) {
     let s = await supa('/auth/v1/token?grant_type=refresh_token', { refresh_token: token }).catch(() => {
       throw new Fail(401, 'session_expired', 'Please sign in again.');
     });
-    token = s.refresh_token; // keep the rotated token even if the action below fails
+    token = s.refresh_token;
 
     const confirmPassword = async () => {
       s = await supa('/auth/v1/token?grant_type=password', { email: s.user.email, password: String(b.current ?? '') }).catch((e) => {

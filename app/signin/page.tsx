@@ -1,8 +1,7 @@
-
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { FormEvent, InputHTMLAttributes } from 'react';
 import type { AuthFailure, AuthUser, Result } from '../../lib/auth';
 import {
@@ -93,7 +92,15 @@ export default function SignInPage() {
     setCode('');
   }
 
-  /** Returns true and displays errors if any field fails validation. */
+  useEffect(() => {
+    const open = () => {
+      if (window.location.hash === '#register') go('register');
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
+
   function hasErrors(found: Record<string, string | null>): boolean {
     setErrors(found);
     return Object.values(found).some(Boolean);

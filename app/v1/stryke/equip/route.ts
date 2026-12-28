@@ -1,4 +1,3 @@
-// The game equips cosmetics here. The database checks the player owns the item.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 
@@ -19,11 +18,9 @@ export async function POST(req: NextRequest) {
     const color = Number.isInteger(body?.color) && body.color >= 0 && body.color <= 11 ? body.color : null;
     if (item.length > 64) throw new Fail(400, 'invalid', 'Invalid item.');
 
-    // No slot means "just tell me what is equipped".
     const out = await supa('/rest/v1/rpc/stryke_equip', { token, p_slot: slot || null, p_item: item || null, p_color: color });
     return NextResponse.json(out);
   } catch (e: any) {
-    // The database raises bad_token (code P0001) for an expired or unknown token.
     const f = e instanceof Fail ? e : new Fail(500, 'unknown', 'Something went wrong.');
     return NextResponse.json({ error: { code: f.code, message: f.message } }, { status: f.code === 'P0001' ? 401 : f.status });
   }

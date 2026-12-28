@@ -1,4 +1,3 @@
-// Stryke loads and saves player data here, using its game token.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 

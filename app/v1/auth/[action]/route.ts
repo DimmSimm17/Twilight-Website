@@ -1,4 +1,3 @@
-// The account API shared by the launcher and the website, backed by Supabase.
 import { NextRequest, NextResponse } from 'next/server';
 import { isVerificationCode, validateEmail, validatePassword, validateUsername } from '../../../../lib/validation';
 
@@ -6,7 +5,6 @@ import { Fail, supa } from '../../../../lib/supabase';
 
 const COOKIE = 'tw_rt';
 
-/** Replaces Supabase's 4xx errors with ours; rate limits and outages pass through. */
 const or = (status: number, code: string, message: string) => (e: unknown): never => {
   if (e instanceof Fail && e.code !== 'rate_limited' && e.code !== 'network') throw new Fail(status, code, message);
   throw e;
@@ -60,7 +58,6 @@ async function handle(action: string, b: Record<string, string>) {
           if (e instanceof Fail && (e.code === 'user_already_exists' || e.code === 'email_exists')) throw taken;
           throw e;
         });
-      // Supabase hides existing accounts by returning a user with no identities.
       if (made?.identities?.length === 0) throw taken;
       return null;
     }
@@ -92,8 +89,6 @@ async function handle(action: string, b: Record<string, string>) {
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ action: string }> }) {
   const { action } = await params;
-  // The website keeps its token in an httpOnly cookie that page scripts cannot read.
-  // The custom header stops other sites from using that cookie.
   const web = req.headers.get('x-web') === '1';
   const cookie = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' as const, path: '/v1/auth' };
   try {

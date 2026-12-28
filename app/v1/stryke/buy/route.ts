@@ -1,4 +1,3 @@
-// Spends STRX on the Season Pass or a tier. The game token proves who is asking.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 

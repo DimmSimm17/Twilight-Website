@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -15,7 +14,6 @@ type Language = {
   dir?: 'ltr' | 'rtl';
 };
 
-// All 60 supported language options.
 export const LANGUAGES: Language[] = [
   { name: 'English', code: 'en' },
   { name: 'Español', code: 'es' },
@@ -79,23 +77,17 @@ export const LANGUAGES: Language[] = [
   { name: 'Oʻzbek', code: 'uz' },
 ];
 
-// Keep this export so existing components using LANGS continue working.
 export const LANGS = LANGUAGES.map((language) => language.name);
 
 const CODES = LANGUAGES.map((language) => language.code);
 
-// Existing translations:
-// English | Spanish | French | German | Japanese
 const ROWS = `
 Download|Descargar|Télécharger|Herunterladen|ダウンロード
 Store|Tienda|Boutique|Store|ストア
-Discover|Descubrir|Découvrir|Entdecken|見つける
 Sign in|Iniciar sesión|Se connecter|Anmelden|ログイン
 Sign Out|Cerrar sesión|Se déconnecter|Abmelden|ログアウト
 Account|Cuenta|Compte|Konto|アカウント
 Language|Idioma|Langue|Sprache|言語
-Store coming soon|Tienda próximamente|Boutique bientôt disponible|Shop kommt bald|ストアは近日公開
-We’re getting everything ready. Check back soon.|Lo estamos preparando todo. Vuelve pronto.|Nous préparons tout. Revenez bientôt.|Wir bereiten alles vor. Schau bald wieder vorbei.|準備中です。またすぐにご確認ください。
 Sign in to Twilight|Inicia sesión en Twilight|Connexion à Twilight|Bei Twilight anmelden|Twilightにログイン
 Create your account|Crea tu cuenta|Créez votre compte|Erstelle dein Konto|アカウントを作成
 Verify your email|Verifica tu correo|Vérifiez votre e-mail|E-Mail bestätigen|メールアドレスを確認
@@ -141,12 +133,40 @@ An account with that email already exists.|Ya existe una cuenta con ese correo.|
 That username is taken.|Ese nombre de usuario ya existe.|Ce nom d’utilisateur est déjà pris.|Benutzername bereits vergeben.|そのユーザー名は使われています。
 That code is incorrect or has expired.|El código es incorrecto o ha caducado.|Code incorrect ou expiré.|Code falsch oder abgelaufen.|コードが違うか、期限切れです。
 Too many attempts. Please wait and try again.|Demasiados intentos. Espera un momento.|Trop de tentatives. Patientez.|Zu viele Versuche. Bitte warten.|試行回数が多すぎます。しばらくお待ちください。
+Support|Ayuda|Assistance|Hilfe|サポート
+Coming soon|Próximamente|Bientôt disponible|Demnächst|近日公開
+Game|Juego|Jeu|Spiel|ゲーム
+App|Aplicación|Application|App|アプリ
+Free|Gratis|Gratuit|Kostenlos|無料
+The download isn’t ready yet. Check back soon.|La descarga aún no está lista. Vuelve pronto.|Le téléchargement n’est pas encore prêt. Revenez bientôt.|Der Download ist noch nicht bereit. Schau bald wieder vorbei.|ダウンロードは準備中です。またご確認ください。
+Your library, your friends and your profile in one place.|Tu biblioteca, tus amigos y tu perfil en un solo lugar.|Votre bibliothèque, vos amis et votre profil au même endroit.|Bibliothek, Freunde und Profil an einem Ort.|ライブラリ、フレンド、プロフィールをひとつに。
+The launcher is where you open your Twilight games. Sign in with the same account you use on this website.|Desde el launcher abres tus juegos de Twilight. Inicia sesión con la misma cuenta que usas en esta web.|C’est dans le launcher que vous ouvrez vos jeux Twilight. Connectez-vous avec le même compte que sur ce site.|Im Launcher startest du deine Twilight-Spiele. Melde dich mit demselben Konto wie auf dieser Website an.|Twilightのゲームはランチャーから起動します。このサイトと同じアカウントでログインしてください。
+Every game you own or have been invited to|Todos los juegos que tienes o a los que te han invitado|Tous les jeux que vous possédez ou auxquels vous êtes invité|Alle Spiele, die du besitzt oder zu denen du eingeladen wurdest|所有中のゲームと招待されたゲームをすべて表示
+Add friends by username and see your requests|Añade amigos por nombre de usuario y consulta tus solicitudes|Ajoutez des amis par nom d’utilisateur et consultez vos demandes|Freunde per Benutzername hinzufügen und Anfragen sehen|ユーザー名でフレンドを追加し、申請を確認
+One username and picture for your whole account|Un nombre de usuario y una imagen para toda tu cuenta|Un nom d’utilisateur et une image pour tout votre compte|Ein Benutzername und ein Bild für dein ganzes Konto|アカウント共通のユーザー名と画像
+Answers to common questions about your Twilight account.|Respuestas a preguntas frecuentes sobre tu cuenta de Twilight.|Réponses aux questions fréquentes sur votre compte Twilight.|Antworten auf häufige Fragen zu deinem Twilight-Konto.|Twilightアカウントに関するよくある質問です。
+I didn’t get my verification code|No he recibido el código de verificación|Je n’ai pas reçu mon code de vérification|Ich habe keinen Bestätigungscode bekommen|確認コードが届きません
+Check your spam folder first. If it isn’t there, try to sign in and we’ll send a new code.|Mira primero en la carpeta de spam. Si no está, intenta iniciar sesión y te enviaremos un código nuevo.|Vérifiez d’abord vos spams. S’il n’y est pas, essayez de vous connecter et nous enverrons un nouveau code.|Sieh zuerst im Spam-Ordner nach. Ist er nicht da, versuche dich anzumelden, dann senden wir einen neuen Code.|まず迷惑メールをご確認ください。見つからない場合は、ログインを試すと新しいコードを送信します。
+I forgot my password|He olvidado mi contraseña|J’ai oublié mon mot de passe|Ich habe mein Passwort vergessen|パスワードを忘れました
+Go to Sign in, enter your email and choose “Forgot password?”. We’ll email you a 6-digit code to set a new one.|Ve a Iniciar sesión, escribe tu correo y elige «¿Olvidaste tu contraseña?». Te enviaremos un código de 6 dígitos para crear una nueva.|Allez sur Se connecter, saisissez votre e-mail et choisissez « Mot de passe oublié ? ». Nous vous enverrons un code à 6 chiffres pour en créer un nouveau.|Gehe zu Anmelden, gib deine E-Mail ein und wähle „Passwort vergessen?“. Wir senden dir einen 6-stelligen Code für ein neues Passwort.|ログイン画面でメールアドレスを入力し、「パスワードをお忘れですか？」を選んでください。再設定用の6桁のコードを送信します。
+How do I change my username?|¿Cómo cambio mi nombre de usuario?|Comment changer mon nom d’utilisateur ?|Wie ändere ich meinen Benutzernamen?|ユーザー名を変更するには？
+Open your account settings. You can change it once every 2 weeks.|Abre los ajustes de tu cuenta. Puedes cambiarlo una vez cada 2 semanas.|Ouvrez les paramètres de votre compte. Vous pouvez le changer une fois toutes les 2 semaines.|Öffne deine Kontoeinstellungen. Du kannst ihn alle 2 Wochen einmal ändern.|アカウント設定を開いてください。変更は2週間に1回できます。
+How do I change my email address?|¿Cómo cambio mi correo electrónico?|Comment changer mon adresse e-mail ?|Wie ändere ich meine E-Mail-Adresse?|メールアドレスを変更するには？
+Open your account settings and confirm with your password. You can change it once every 90 days.|Abre los ajustes de tu cuenta y confirma con tu contraseña. Puedes cambiarlo una vez cada 90 días.|Ouvrez les paramètres de votre compte et confirmez avec votre mot de passe. Vous pouvez la changer une fois tous les 90 jours.|Öffne deine Kontoeinstellungen und bestätige mit deinem Passwort. Du kannst sie alle 90 Tage einmal ändern.|アカウント設定を開き、パスワードで確認してください。変更は90日に1回できます。
+How do I delete my account?|¿Cómo elimino mi cuenta?|Comment supprimer mon compte ?|Wie lösche ich mein Konto?|アカウントを削除するには？
+Open your account settings and choose Delete account. It happens straight away and can’t be undone.|Abre los ajustes de tu cuenta y elige Delete account. Se elimina al momento y no se puede deshacer.|Ouvrez les paramètres de votre compte et choisissez Delete account. La suppression est immédiate et définitive.|Öffne deine Kontoeinstellungen und wähle Delete account. Das geschieht sofort und kann nicht rückgängig gemacht werden.|アカウント設定で「Delete account」を選んでください。すぐに削除され、元に戻せません。
+Still stuck?|¿Sigues con problemas?|Toujours bloqué ?|Kommst du nicht weiter?|解決しませんか？
+We couldn’t find that page|No encontramos esa página|Cette page est introuvable|Diese Seite gibt es nicht|ページが見つかりません
+The link may be old or typed wrong.|Puede que el enlace sea antiguo o esté mal escrito.|Le lien est peut-être ancien ou mal saisi.|Der Link ist vielleicht veraltet oder falsch geschrieben.|リンクが古いか、入力が間違っている可能性があります。
+Go to the store|Ir a la tienda|Aller à la boutique|Zum Store|ストアへ
+Launcher|Launcher|Launcher|Launcher|ランチャー
+Store coming soon|Tienda próximamente|Boutique bientôt disponible|Shop kommt bald|ストアは近日公開
+We’re getting everything ready. Check back soon.|Lo estamos preparando todo. Vuelve pronto.|Nous préparons tout. Revenez bientôt.|Wir bereiten alles vor. Schau bald wieder vorbei.|準備中です。またすぐにご確認ください。
 `
   .trim()
   .split('\n')
   .map((row) => row.split('|'));
 
-// Translation columns in ROWS are indexed by these language codes.
 const TRANSLATED_CODES = ['en', 'es', 'fr', 'de', 'ja'];
 
 const translations = new Map<string, string[]>(
@@ -177,7 +197,6 @@ function getSystemLanguageIndex(): number {
   for (const browserLanguage of browserLanguages) {
     const normalized = browserLanguage.toLowerCase();
 
-    // Handle Chinese variants separately.
     if (normalized.startsWith('zh-tw') || normalized.startsWith('zh-hk')) {
       return CODES.indexOf('zh-TW');
     }
@@ -253,7 +272,6 @@ export function LanguageProvider({
     try {
       localStorage.setItem('lang', CODES[index]);
     } catch {
-      // Language selection still works if localStorage is unavailable.
     }
   };
 

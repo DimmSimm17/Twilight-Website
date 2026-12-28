@@ -1,4 +1,3 @@
-// Read and change the profile picture. The launcher sends a Bearer token.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 

@@ -1,4 +1,3 @@
-// The launcher swaps its sign-in for a token that only works for Stryke data.
 import { NextRequest, NextResponse } from 'next/server';
 import { Fail, supa } from '../../../../lib/supabase';
 
