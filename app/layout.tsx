@@ -12,7 +12,16 @@ const archivo = localFont({
   variable: '--font',
 });
 
+const SITE =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://store.twilightlauncher.com');
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  openGraph: { siteName: 'Twilight Games', type: 'website' },
+  twitter: { card: 'summary_large_image' },
   title: { default: 'Twilight Games', template: '%s | Twilight Games' },
   description: 'The official Twilight Games store. Get the Twilight Launcher and manage your account.',
 };

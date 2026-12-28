@@ -229,7 +229,7 @@ summary:focus-visible {
 }
 
 .soon {
-  min-height: calc(100svh - 72px);
+  min-height: calc(100svh - 118px);
   display: grid;
   place-content: center;
   justify-items: center;
@@ -339,6 +339,89 @@ summary:focus-visible {
 
 .contact a {
   color: var(--tw-blue);
+}
+
+.post {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.page h1 + .post {
+  margin-top: 2rem;
+}
+
+.post time {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.post h2 {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.6rem;
+}
+
+.post p {
+  margin: 0 0 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.post img {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.pw {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.pw input {
+  width: 100%;
+  padding-inline-end: 46px;
+}
+
+.pw input::-ms-reveal {
+  display: none;
+}
+
+.pw .pw__btn.pw__btn {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pw .pw__btn.pw__btn:hover {
+  color: var(--text);
+}
+
+.link:disabled {
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.socials > * {
+  display: flex;
 }
 
 .foot {

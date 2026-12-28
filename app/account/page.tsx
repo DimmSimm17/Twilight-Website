@@ -2,10 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import { auth } from '../../lib/auth';
+import { LANGUAGES, useT } from '../../lib/i18n';
+import PasswordInput from '../PasswordInput';
+import Picture from './Picture';
 import './account.css';
 
 const TABS = ['Settings', 'Password and Security'];
 export default function Account() {
+  const { lang, t } = useT();
   const [tab, setTab] = useState(0);
   const [me, setMe] = useState<any>(undefined);
   const [msg, setMsg] = useState('');
@@ -67,34 +71,42 @@ export default function Account() {
     setMsg('Saved.');
   }
 
+  async function savePicture(image: string | null) {
+    if (await call({ op: 'avatar', image })) window.location.reload();
+  }
+
   const close = () => { setEdit(null); setReady(false); setMsg(''); };
   const nextChange = (last: string | null, days: number) => {
     const next = last ? Date.parse(last) + days * 864e5 : 0;
-    return next > Date.now() ? new Date(next).toLocaleDateString() : '';
+    return next > Date.now() ? new Date(next).toLocaleDateString(lang ? LANGUAGES[lang].code : undefined) : '';
   };
 
   if (!me)
     return (
       <main className="acct">
-        <p>{me === undefined ? 'Loading…' : msg || 'Sign in to see your account.'}</p>
-        {me === null && <Link className="top__signin" href="/signin">Sign in</Link>}
+        <p>{t(me === undefined ? 'Loading…' : msg || 'Sign in to see your account.')}</p>
+        {me === null && <Link className="top__signin" href="/signin">{t('Sign in')}</Link>}
       </main>
     );
 
   const input = (label: string, name = label, type = 'text', value = '') => (
     <label key={name}>
-      {label}
-      <input name={name} type={type} defaultValue={value} maxLength={128} />
+      {t(label)}
+      {type === 'password' ? (
+        <PasswordInput name={name} maxLength={128} aria-label={t(label)} autoComplete={name === 'password' ? 'new-password' : 'current-password'} />
+      ) : (
+        <input name={name} type={type} defaultValue={value} maxLength={128} />
+      )}
     </label>
   );
   const locked = (label: string, value: string, kind: 'name' | 'email', until: string) => (
     <label>
-      {label}
+      {t(label)}
       <span className="locked">
         <input value={value} readOnly />
-        <button type="button" aria-label={`Edit ${label.toLowerCase()}`} disabled={!!until} onClick={() => { setMsg(''); setEdit(kind); }}>✎ Edit</button>
+        <button type="button" aria-label={t(`Edit ${label.toLowerCase()}`)} disabled={!!until} onClick={() => { setMsg(''); setEdit(kind); }}>✎ {t('Edit')}</button>
       </span>
-      {until && <small>You can change this again on {until}.</small>}
+      {until && <small>{t('You can change this again on {date}.').replace('{date}', until)}</small>}
     </label>
   );
   return (
@@ -102,40 +114,41 @@ export default function Account() {
       <nav>
         <strong>{me.username}</strong>
         {TABS.map((name, i) => (
-          <button key={name} aria-current={i === tab || undefined} onClick={() => { setTab(i); setMsg(''); }}>{name}</button>
+          <button key={name} aria-current={i === tab || undefined} onClick={() => { setTab(i); setMsg(''); }}>{t(name)}</button>
         ))}
       </nav>
       <div>
-        <h1>{TABS[tab]}</h1>
-        {msg && !edit && <p className="msg" role="status">{msg}</p>}
+        <h1>{t(TABS[tab])}</h1>
+        {msg && !edit && <p className="msg" role="status">{t(msg)}</p>}
         {tab === 0 && (
           <>
+            <Picture name={me.username} avatar={me.avatar} busy={busy} onSave={savePicture} onError={setMsg} />
             <section className="card">
-              <h2>Account information</h2>
+              <h2>{t('Account information')}</h2>
               <p>ID: {me.id}</p>
               {locked('Display name', me.username, 'name', nextChange(me.nameChangedAt, 14))}
               {locked('Email address', me.email, 'email', nextChange(me.emailChangedAt, 90))}
             </section>
             <form className="card danger" onSubmit={(e) => submit(e, 'delete')}>
-              <h2>Delete account</h2>
-              <p>This permanently deletes your account straight away. It can’t be undone.</p>
+              <h2>{t('Delete account')}</h2>
+              <p>{t('This permanently deletes your account straight away. It can’t be undone.')}</p>
               <div className="grid">{input('Current password', 'current', 'password')}{input('Type DELETE', 'confirm')}</div>
-              <button disabled={busy}>Delete account</button>
+              <button disabled={busy}>{t('Delete account')}</button>
             </form>
           </>
         )}
         {tab === 1 && (
           <>
             <form className="card" onSubmit={(e) => submit(e, 'password')}>
-              <h2>Change password</h2>
-              <p>This signs you out on your other devices.</p>
+              <h2>{t('Change password')}</h2>
+              <p>{t('This signs you out on your other devices.')}</p>
               <div className="grid">{input('Current password', 'current', 'password')}{input('New password', 'password', 'password')}</div>
-              <button disabled={busy}>Update password</button>
+              <button disabled={busy}>{t('Update password')}</button>
             </form>
             {['Email codes', 'Authenticator app', 'SMS codes'].map((name) => (
               <section className="card row" key={name}>
-                <h2>Two-factor: {name}</h2>
-                <button disabled>Coming soon</button>
+                <h2>{t(`Two-factor: ${name}`)}</h2>
+                <button disabled>{t('Coming soon')}</button>
               </section>
             ))}
           </>
@@ -146,36 +159,36 @@ export default function Account() {
           <form key={edit} className="modal" onSubmit={change} onChange={(e) => setReady(e.currentTarget.checkValidity())}>
             {edit === 'name' && (
               <>
-                <h2>Update your display name</h2>
-                <p>After this change, you can’t change it again for 2 weeks.</p>
+                <h2>{t('Update your display name')}</h2>
+                <p>{t('After this change, you can’t change it again for 2 weeks.')}</p>
                 <ul>
-                  <li>Don’t use your real name, address or phone number.</li>
-                  <li>3 to 20 letters, numbers, underscores or single spaces.</li>
+                  <li>{t('Don’t use your real name, address or phone number.')}</li>
+                  <li>{t('Use 3 to 20 letters, numbers, underscores or single spaces.')}</li>
                 </ul>
-                <p>Current display name: <strong>{me.username}</strong></p>
-                <label>New display name<input name="username" required minLength={3} maxLength={20} /></label>
-                <label className="check"><input type="checkbox" required />I understand I can’t change my name again for 2 weeks.</label>
+                <p>{t('Current display name:')} <strong>{me.username}</strong></p>
+                <label>{t('New display name')}<input name="username" required minLength={3} maxLength={20} /></label>
+                <label className="check"><input type="checkbox" required />{t('I understand I can’t change my name again for 2 weeks.')}</label>
               </>
             )}
             {edit === 'email' && (
               <>
-                <h2>Add your new email address</h2>
-                <p>After this change, you can’t change your email again for 90 days.</p>
-                <label>New email address<input name="email" type="email" required maxLength={254} /></label>
-                <label>Current password<input name="current" type="password" required /></label>
+                <h2>{t('Add your new email address')}</h2>
+                <p>{t('After this change, you can’t change your email again for 90 days.')}</p>
+                <label>{t('New email address')}<input name="email" type="email" required maxLength={254} /></label>
+                <label>{t('Current password')}<PasswordInput name="current" required aria-label={t('Current password')} autoComplete="current-password" /></label>
               </>
             )}
             {edit === 'code' && (
               <>
-                <h2>Enter your code</h2>
-                <p>We sent a 6-digit code to {newEmail}.</p>
-                <label>Code<input name="code" inputMode="numeric" required pattern="[0-9]{6}" maxLength={6} /></label>
+                <h2>{t('Enter your code')}</h2>
+                <p>{t('We sent a 6-digit code to {email}.').replace('{email}', newEmail)}</p>
+                <label>{t('Verification code')}<input name="code" inputMode="numeric" required pattern="[0-9]{6}" maxLength={6} /></label>
               </>
             )}
-            {msg && <p className="msg" role="alert">{msg}</p>}
+            {msg && <p className="msg" role="alert">{t(msg)}</p>}
             <div className="actions">
-              <button type="button" onClick={close}>Cancel</button>
-              <button className="primary" disabled={busy || !ready}>Continue</button>
+              <button type="button" onClick={close}>{t('Cancel')}</button>
+              <button className="primary" disabled={busy || !ready}>{t('Continue')}</button>
             </div>
           </form>
         </dialog>

@@ -29,3 +29,6 @@
 .actions { display: flex; gap: 0.75rem; }
 .actions button { flex: 1; }
 .acct .actions .primary { background: var(--tw-purple); color: var(--bg); }
+.picture { display: flex; align-items: center; gap: 1.25rem; }
+.picture__image { flex: none; width: 88px; height: 88px; font-size: 2rem; }
+.picture__buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }

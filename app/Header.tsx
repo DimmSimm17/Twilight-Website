@@ -7,7 +7,7 @@ import { LANGS, useT } from '../lib/i18n';
 
 const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL;
 
-const LINKS = [['/', 'Store'], ['/support', 'Support']];
+const LINKS = [['/', 'Store'], ['/news', 'News'], ['/support', 'Support']];
 
 export default function Header() {
   const { lang, setLang, t } = useT();

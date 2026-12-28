@@ -146,7 +146,7 @@ Add friends by username and see your requests|Añade amigos por nombre de usuari
 One username and picture for your whole account|Un nombre de usuario y una imagen para toda tu cuenta|Un nom d’utilisateur et une image pour tout votre compte|Ein Benutzername und ein Bild für dein ganzes Konto|アカウント共通のユーザー名と画像
 Answers to common questions about your Twilight account.|Respuestas a preguntas frecuentes sobre tu cuenta de Twilight.|Réponses aux questions fréquentes sur votre compte Twilight.|Antworten auf häufige Fragen zu deinem Twilight-Konto.|Twilightアカウントに関するよくある質問です。
 I didn’t get my verification code|No he recibido el código de verificación|Je n’ai pas reçu mon code de vérification|Ich habe keinen Bestätigungscode bekommen|確認コードが届きません
-Check your spam folder first. If it isn’t there, try to sign in and we’ll send a new code.|Mira primero en la carpeta de spam. Si no está, intenta iniciar sesión y te enviaremos un código nuevo.|Vérifiez d’abord vos spams. S’il n’y est pas, essayez de vous connecter et nous enverrons un nouveau code.|Sieh zuerst im Spam-Ordner nach. Ist er nicht da, versuche dich anzumelden, dann senden wir einen neuen Code.|まず迷惑メールをご確認ください。見つからない場合は、ログインを試すと新しいコードを送信します。
+Check your spam folder first. If it isn’t there, choose Resend code.|Mira primero en la carpeta de spam. Si no está, elige Reenviar código.|Vérifiez d’abord vos spams. S’il n’y est pas, choisissez Renvoyer le code.|Sieh zuerst im Spam-Ordner nach. Ist er nicht da, wähle Code erneut senden.|まず迷惑メールをご確認ください。見つからない場合は「コードを再送信」を選んでください。
 I forgot my password|He olvidado mi contraseña|J’ai oublié mon mot de passe|Ich habe mein Passwort vergessen|パスワードを忘れました
 Go to Sign in, enter your email and choose “Forgot password?”. We’ll email you a 6-digit code to set a new one.|Ve a Iniciar sesión, escribe tu correo y elige «¿Olvidaste tu contraseña?». Te enviaremos un código de 6 dígitos para crear una nueva.|Allez sur Se connecter, saisissez votre e-mail et choisissez « Mot de passe oublié ? ». Nous vous enverrons un code à 6 chiffres pour en créer un nouveau.|Gehe zu Anmelden, gib deine E-Mail ein und wähle „Passwort vergessen?“. Wir senden dir einen 6-stelligen Code für ein neues Passwort.|ログイン画面でメールアドレスを入力し、「パスワードをお忘れですか？」を選んでください。再設定用の6桁のコードを送信します。
 How do I change my username?|¿Cómo cambio mi nombre de usuario?|Comment changer mon nom d’utilisateur ?|Wie ändere ich meinen Benutzernamen?|ユーザー名を変更するには？
@@ -154,7 +154,7 @@ Open your account settings. You can change it once every 2 weeks.|Abre los ajust
 How do I change my email address?|¿Cómo cambio mi correo electrónico?|Comment changer mon adresse e-mail ?|Wie ändere ich meine E-Mail-Adresse?|メールアドレスを変更するには？
 Open your account settings and confirm with your password. You can change it once every 90 days.|Abre los ajustes de tu cuenta y confirma con tu contraseña. Puedes cambiarlo una vez cada 90 días.|Ouvrez les paramètres de votre compte et confirmez avec votre mot de passe. Vous pouvez la changer une fois tous les 90 jours.|Öffne deine Kontoeinstellungen und bestätige mit deinem Passwort. Du kannst sie alle 90 Tage einmal ändern.|アカウント設定を開き、パスワードで確認してください。変更は90日に1回できます。
 How do I delete my account?|¿Cómo elimino mi cuenta?|Comment supprimer mon compte ?|Wie lösche ich mein Konto?|アカウントを削除するには？
-Open your account settings and choose Delete account. It happens straight away and can’t be undone.|Abre los ajustes de tu cuenta y elige Delete account. Se elimina al momento y no se puede deshacer.|Ouvrez les paramètres de votre compte et choisissez Delete account. La suppression est immédiate et définitive.|Öffne deine Kontoeinstellungen und wähle Delete account. Das geschieht sofort und kann nicht rückgängig gemacht werden.|アカウント設定で「Delete account」を選んでください。すぐに削除され、元に戻せません。
+Open your account settings and choose Delete account. It happens straight away and can’t be undone.|Abre los ajustes de tu cuenta y elige Eliminar cuenta. Se elimina al momento y no se puede deshacer.|Ouvrez les paramètres de votre compte et choisissez Supprimer le compte. La suppression est immédiate et définitive.|Öffne deine Kontoeinstellungen und wähle Konto löschen. Das geschieht sofort und kann nicht rückgängig gemacht werden.|アカウント設定で「アカウントを削除」を選んでください。すぐに削除され、元に戻せません。
 Still stuck?|¿Sigues con problemas?|Toujours bloqué ?|Kommst du nicht weiter?|解決しませんか？
 We couldn’t find that page|No encontramos esa página|Cette page est introuvable|Diese Seite gibt es nicht|ページが見つかりません
 The link may be old or typed wrong.|Puede que el enlace sea antiguo o esté mal escrito.|Le lien est peut-être ancien ou mal saisi.|Der Link ist vielleicht veraltet oder falsch geschrieben.|リンクが古いか、入力が間違っている可能性があります。
@@ -162,6 +162,70 @@ Go to the store|Ir a la tienda|Aller à la boutique|Zum Store|ストアへ
 Launcher|Launcher|Launcher|Launcher|ランチャー
 Store coming soon|Tienda próximamente|Boutique bientôt disponible|Shop kommt bald|ストアは近日公開
 We’re getting everything ready. Check back soon.|Lo estamos preparando todo. Vuelve pronto.|Nous préparons tout. Revenez bientôt.|Wir bereiten alles vor. Schau bald wieder vorbei.|準備中です。またすぐにご確認ください。
+News|Noticias|Actualités|News|ニュース
+No news yet. Check back soon.|Todavía no hay noticias. Vuelve pronto.|Pas encore d’actualités. Revenez bientôt.|Noch keine News. Schau bald wieder vorbei.|まだニュースはありません。またご確認ください。
+Our website has a new look|Nuestra web tiene un nuevo aspecto|Notre site fait peau neuve|Unsere Website hat einen neuen Look|サイトのデザインを新しくしました
+You can now upload a profile picture, read our news here and find help on the Support page.|Ya puedes subir una foto de perfil, leer nuestras noticias aquí y encontrar ayuda en la página de Ayuda.|Vous pouvez désormais ajouter une photo de profil, lire nos actualités ici et trouver de l’aide sur la page Assistance.|Du kannst jetzt ein Profilbild hochladen, hier unsere News lesen und auf der Hilfe-Seite Antworten finden.|プロフィール画像の設定、ニュースの閲覧、サポートページの利用ができるようになりました。
+The store is still coming soon. We’ll post here when it opens.|La tienda llegará próximamente. Lo anunciaremos aquí cuando abra.|La boutique arrive bientôt. Nous l’annoncerons ici à son ouverture.|Der Store kommt bald. Wir geben hier Bescheid, wenn er öffnet.|ストアは近日公開です。オープン時にここでお知らせします。
+Show password|Mostrar contraseña|Afficher le mot de passe|Passwort anzeigen|パスワードを表示
+Hide password|Ocultar contraseña|Masquer le mot de passe|Passwort verbergen|パスワードを隠す
+Resend code|Reenviar código|Renvoyer le code|Code erneut senden|コードを再送信
+Resend code in {n}s|Reenviar código en {n} s|Renvoyer le code dans {n} s|Code erneut senden in {n} s|{n}秒後に再送信できます
+We sent a new code to {email}.|Enviamos un código nuevo a {email}.|Nous avons envoyé un nouveau code à {email}.|Wir haben einen neuen Code an {email} gesendet.|{email}に新しいコードを送信しました。
+Settings|Ajustes|Paramètres|Einstellungen|設定
+Password and Security|Contraseña y seguridad|Mot de passe et sécurité|Passwort und Sicherheit|パスワードとセキュリティ
+Loading…|Cargando…|Chargement…|Wird geladen…|読み込み中…
+Sign in to see your account.|Inicia sesión para ver tu cuenta.|Connectez-vous pour voir votre compte.|Melde dich an, um dein Konto zu sehen.|アカウントを表示するにはログインしてください。
+Type DELETE to confirm.|Escribe DELETE para confirmar.|Saisissez DELETE pour confirmer.|Gib zur Bestätigung DELETE ein.|確認のためDELETEと入力してください。
+Saved.|Guardado.|Enregistré.|Gespeichert.|保存しました。
+Profile picture|Foto de perfil|Photo de profil|Profilbild|プロフィール画像
+Upload picture|Subir foto|Ajouter une photo|Bild hochladen|画像をアップロード
+Change picture|Cambiar foto|Changer la photo|Bild ändern|画像を変更
+Remove picture|Quitar foto|Supprimer la photo|Bild entfernen|画像を削除
+Shown on the website and in the launcher. Pictures are cropped to a square.|Se muestra en la web y en el launcher. Las fotos se recortan en forma cuadrada.|Visible sur le site et dans le launcher. Les photos sont recadrées au format carré.|Wird auf der Website und im Launcher angezeigt. Bilder werden quadratisch zugeschnitten.|サイトとランチャーに表示されます。画像は正方形に切り抜かれます。
+That picture can’t be used.|No se puede usar esa foto.|Cette photo ne peut pas être utilisée.|Dieses Bild kann nicht verwendet werden.|この画像は使用できません。
+Account information|Información de la cuenta|Informations du compte|Kontoinformationen|アカウント情報
+Display name|Nombre visible|Nom affiché|Anzeigename|表示名
+Email address|Correo electrónico|Adresse e-mail|E-Mail-Adresse|メールアドレス
+Edit|Editar|Modifier|Bearbeiten|編集
+Edit display name|Editar nombre visible|Modifier le nom affiché|Anzeigenamen bearbeiten|表示名を編集
+Edit email address|Editar correo electrónico|Modifier l’adresse e-mail|E-Mail-Adresse bearbeiten|メールアドレスを編集
+You can change this again on {date}.|Podrás volver a cambiarlo el {date}.|Vous pourrez le modifier à nouveau le {date}.|Du kannst dies am {date} wieder ändern.|次に変更できる日：{date}
+Delete account|Eliminar cuenta|Supprimer le compte|Konto löschen|アカウントを削除
+This permanently deletes your account straight away. It can’t be undone.|Tu cuenta se eliminará para siempre al momento. No se puede deshacer.|Votre compte sera supprimé immédiatement et définitivement. Cette action est irréversible.|Dein Konto wird sofort und endgültig gelöscht. Das kann nicht rückgängig gemacht werden.|アカウントはすぐに完全に削除されます。元に戻すことはできません。
+Current password|Contraseña actual|Mot de passe actuel|Aktuelles Passwort|現在のパスワード
+Type DELETE|Escribe DELETE|Saisissez DELETE|DELETE eingeben|DELETEと入力
+Change password|Cambiar contraseña|Changer le mot de passe|Passwort ändern|パスワードを変更
+This signs you out on your other devices.|Se cerrará la sesión en tus otros dispositivos.|Vous serez déconnecté de vos autres appareils.|Du wirst auf deinen anderen Geräten abgemeldet.|他の端末からログアウトされます。
+Two-factor: Email codes|Dos factores: códigos por correo|Double authentification : codes par e-mail|Zwei-Faktor: E-Mail-Codes|2段階認証：メールコード
+Two-factor: Authenticator app|Dos factores: app de autenticación|Double authentification : application|Zwei-Faktor: Authenticator-App|2段階認証：認証アプリ
+Two-factor: SMS codes|Dos factores: códigos por SMS|Double authentification : codes par SMS|Zwei-Faktor: SMS-Codes|2段階認証：SMSコード
+Update your display name|Actualiza tu nombre visible|Modifier votre nom affiché|Anzeigenamen aktualisieren|表示名を更新
+After this change, you can’t change it again for 2 weeks.|Después de este cambio, no podrás volver a cambiarlo durante 2 semanas.|Après cette modification, vous ne pourrez plus le changer pendant 2 semaines.|Nach dieser Änderung kannst du ihn 2 Wochen lang nicht mehr ändern.|変更後は2週間、再変更できません。
+Don’t use your real name, address or phone number.|No uses tu nombre real, dirección ni número de teléfono.|N’utilisez pas votre vrai nom, votre adresse ni votre numéro de téléphone.|Verwende nicht deinen echten Namen, deine Adresse oder Telefonnummer.|本名、住所、電話番号は使わないでください。
+Current display name:|Nombre visible actual:|Nom affiché actuel :|Aktueller Anzeigename:|現在の表示名：
+New display name|Nuevo nombre visible|Nouveau nom affiché|Neuer Anzeigename|新しい表示名
+I understand I can’t change my name again for 2 weeks.|Entiendo que no podré volver a cambiar mi nombre durante 2 semanas.|Je comprends que je ne pourrai plus changer mon nom pendant 2 semaines.|Mir ist klar, dass ich meinen Namen 2 Wochen lang nicht mehr ändern kann.|2週間は名前を再変更できないことを理解しました。
+Add your new email address|Añade tu nuevo correo electrónico|Ajoutez votre nouvelle adresse e-mail|Neue E-Mail-Adresse hinzufügen|新しいメールアドレスを追加
+After this change, you can’t change your email again for 90 days.|Después de este cambio, no podrás volver a cambiar tu correo durante 90 días.|Après cette modification, vous ne pourrez plus changer votre e-mail pendant 90 jours.|Nach dieser Änderung kannst du deine E-Mail 90 Tage lang nicht mehr ändern.|変更後は90日間、メールアドレスを再変更できません。
+New email address|Nuevo correo electrónico|Nouvelle adresse e-mail|Neue E-Mail-Adresse|新しいメールアドレス
+Enter your code|Escribe tu código|Saisissez votre code|Code eingeben|コードを入力
+Cancel|Cancelar|Annuler|Abbrechen|キャンセル
+Please sign in again.|Vuelve a iniciar sesión.|Veuillez vous reconnecter.|Bitte melde dich erneut an.|もう一度ログインしてください。
+Your session has expired. Please sign in again.|Tu sesión ha caducado. Vuelve a iniciar sesión.|Votre session a expiré. Veuillez vous reconnecter.|Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.|セッションの有効期限が切れました。もう一度ログインしてください。
+Your current password is incorrect.|Tu contraseña actual es incorrecta.|Votre mot de passe actuel est incorrect.|Dein aktuelles Passwort ist falsch.|現在のパスワードが違います。
+You can only change your name every 2 weeks.|Solo puedes cambiar tu nombre cada 2 semanas.|Vous ne pouvez changer votre nom que toutes les 2 semaines.|Du kannst deinen Namen nur alle 2 Wochen ändern.|名前の変更は2週間に1回までです。
+You can only change your email every 90 days.|Solo puedes cambiar tu correo cada 90 días.|Vous ne pouvez changer votre e-mail que tous les 90 jours.|Du kannst deine E-Mail nur alle 90 Tage ändern.|メールアドレスの変更は90日に1回までです。
+Something went wrong.|Algo salió mal.|Une erreur s’est produite.|Etwas ist schiefgelaufen.|問題が発生しました。
+Choose a different password, then request a new code.|Elige otra contraseña y pide un código nuevo.|Choisissez un autre mot de passe, puis demandez un nouveau code.|Wähle ein anderes Passwort und fordere einen neuen Code an.|別のパスワードを選び、新しいコードをリクエストしてください。
+Twilight account servers are not available yet.|Los servidores de cuentas de Twilight aún no están disponibles.|Les serveurs de comptes Twilight ne sont pas encore disponibles.|Die Twilight-Kontoserver sind noch nicht verfügbar.|Twilightのアカウントサーバーはまだ利用できません。
+Twilight servers are having trouble. Please try again soon.|Los servidores de Twilight tienen problemas. Inténtalo de nuevo pronto.|Les serveurs Twilight rencontrent un problème. Réessayez bientôt.|Die Twilight-Server haben gerade Probleme. Versuche es bald erneut.|Twilightのサーバーで問題が発生しています。しばらくしてからお試しください。
+That password is too easy to guess. Please choose a different one.|Esa contraseña es muy fácil de adivinar. Elige otra.|Ce mot de passe est trop facile à deviner. Choisissez-en un autre.|Dieses Passwort ist zu leicht zu erraten. Wähle ein anderes.|推測されやすいパスワードです。別のものを選んでください。
+That email address cannot be used. Try another one.|No se puede usar ese correo. Prueba con otro.|Cette adresse e-mail ne peut pas être utilisée. Essayez-en une autre.|Diese E-Mail-Adresse kann nicht verwendet werden. Versuche eine andere.|このメールアドレスは使用できません。別のものをお試しください。
+We cannot send email to that address yet. Try another one.|Aún no podemos enviar correos a esa dirección. Prueba con otra.|Nous ne pouvons pas encore envoyer d’e-mails à cette adresse. Essayez-en une autre.|An diese Adresse können wir noch keine E-Mails senden. Versuche eine andere.|このアドレスにはまだメールを送信できません。別のものをお試しください。
+Creating accounts is switched off right now. Please try again later.|La creación de cuentas está desactivada ahora mismo. Inténtalo más tarde.|La création de comptes est désactivée pour le moment. Réessayez plus tard.|Die Kontoerstellung ist derzeit deaktiviert. Versuche es später erneut.|現在、アカウントの作成を停止しています。後でもう一度お試しください。
+Some of the details are not valid. Please check them.|Algunos datos no son válidos. Revísalos.|Certaines informations ne sont pas valides. Vérifiez-les.|Einige Angaben sind ungültig. Bitte prüfe sie.|入力内容に誤りがあります。ご確認ください。
+Account servers are not set up correctly yet. Please try again later.|Los servidores de cuentas aún no están bien configurados. Inténtalo más tarde.|Les serveurs de comptes ne sont pas encore bien configurés. Réessayez plus tard.|Die Kontoserver sind noch nicht richtig eingerichtet. Versuche es später erneut.|アカウントサーバーの設定が完了していません。後でもう一度お試しください。
 `
   .trim()
   .split('\n')

@@ -31,6 +31,7 @@ export const auth = {
   },
   register: (p: { username: string; email: string; password: string }) => post('register', p, none),
   verifyEmail: (p: { email: string; code: string }) => post('verify-email', p, none),
+  resendCode: (p: { email: string }) => post('resend-code', p, none),
   requestPasswordReset: (p: { email: string }) => post('request-reset', p, none),
   resetPassword: (p: { email: string; code: string; password: string }) => post('reset-password', p, none),
   remembered: (): { username: string } | null => {

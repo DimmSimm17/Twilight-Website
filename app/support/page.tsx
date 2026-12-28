@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Support' };
 const EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
 
 const QUESTIONS = [
-  ['I didn’t get my verification code', 'Check your spam folder first. If it isn’t there, try to sign in and we’ll send a new code.'],
+  ['I didn’t get my verification code', 'Check your spam folder first. If it isn’t there, choose Resend code.'],
   ['I forgot my password', 'Go to Sign in, enter your email and choose “Forgot password?”. We’ll email you a 6-digit code to set a new one.'],
   ['How do I change my username?', 'Open your account settings. You can change it once every 2 weeks.'],
   ['How do I change my email address?', 'Open your account settings and confirm with your password. You can change it once every 90 days.'],

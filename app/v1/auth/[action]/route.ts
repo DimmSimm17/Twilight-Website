@@ -64,6 +64,9 @@ async function handle(action: string, b: Record<string, string>) {
     case 'verify-email':
       await supa('/auth/v1/verify', { type: 'email', email, token: b.code }).catch(badCode);
       return null;
+    case 'resend-code':
+      await supa('/auth/v1/resend', { type: 'signup', email });
+      return null;
     case 'request-reset':
       await supa('/auth/v1/recover', { email });
       return null;

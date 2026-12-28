@@ -12,6 +12,7 @@ import {
 } from '../../lib/validation';
 import { auth } from '../../lib/auth';
 import { useT } from '../../lib/i18n';
+import PasswordInput from '../PasswordInput';
 import './auth.css';
 
 type View = 'signin' | 'register' | 'verify' | 'forgot' | 'reset';
@@ -25,6 +26,7 @@ type FieldProps = {
 function Field({ label, error, ...input }: FieldProps) {
   const id = useId();
   const { t } = useT();
+  const Input = input.type === 'password' ? PasswordInput : 'input';
 
   return (
     <div className="field">
@@ -32,7 +34,7 @@ function Field({ label, error, ...input }: FieldProps) {
         {t(label)}
       </label>
 
-      <input
+      <Input
         {...input}
         id={id}
         className={`field__input${error ? ' field__input--invalid' : ''}`}
@@ -76,6 +78,7 @@ export default function SignInPage() {
   const [confirm, setConfirm] = useState('');
   const [code, setCode] = useState('');
 
+  const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -83,6 +86,7 @@ export default function SignInPage() {
 
   function go(next: View, message: string | null = null) {
     setView(next);
+    if (next === 'verify' || next === 'reset') setWait(60);
     setStep('email');
     setNotice(message);
     setError(null);
@@ -127,6 +131,29 @@ export default function SignInPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  useEffect(() => {
+    if (wait === 0) return;
+    const timer = setTimeout(() => setWait(wait - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [wait]);
+
+  function resend() {
+    if (busy || wait || hasErrors({ email: validateEmail(email) })) return;
+
+    setNotice(null);
+    void run(
+      () => (view === 'verify' ? auth.resendCode({ email }) : auth.requestPasswordReset({ email })),
+      () => {
+        setWait(60);
+        setNotice(
+          view === 'verify'
+            ? 'We sent a new code to {email}.'
+            : 'If an account exists for {email}, we sent a 6-digit code to it.',
+        );
+      },
+    );
   }
 
   function submitSignIn(e: FormEvent) {
@@ -261,6 +288,12 @@ export default function SignInPage() {
       error={errors['code']}
       onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
     />
+  );
+
+  const resendButton = (
+    <button type="button" className="link" disabled={busy || wait > 0} onClick={resend}>
+      {wait > 0 ? t('Resend code in {n}s').replace('{n}', String(wait)) : t('Resend code')}
+    </button>
   );
 
   const submitLabel = (idle: string) =>
@@ -456,6 +489,7 @@ export default function SignInPage() {
             </button>
 
             <div className="auth__links auth__links--center">
+              {resendButton}
               <button
                 type="button"
                 className="link"
@@ -539,6 +573,7 @@ export default function SignInPage() {
             </button>
 
             <div className="auth__links auth__links--center">
+              {resendButton}
               <button
                 type="button"
                 className="link"
