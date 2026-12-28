@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import '../account/account.css';
 import T from '../T';
+import BannerForm from './BannerForm';
 import History from './History';
 import News from './News';
 import Players from './Players';
@@ -11,7 +12,7 @@ import { ask } from './api';
 
 type State = { admin: boolean; verified: boolean; hasApp: boolean };
 
-const TABS = ['News', 'Players', 'History'];
+const TABS = ['News', 'Players', 'Banner', 'History'];
 
 export default function Admin() {
   const [state, setState] = useState<State | null | undefined>(undefined);
@@ -57,7 +58,8 @@ export default function Admin() {
         <h1>{TABS[tab]}</h1>
         {tab === 0 && <News />}
         {tab === 1 && <Players />}
-        {tab === 2 && <History />}
+        {tab === 2 && <BannerForm />}
+        {tab === 3 && <History />}
       </div>
     </main>
   );

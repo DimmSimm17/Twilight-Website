@@ -56,6 +56,8 @@ async function handle(action: string, b: Record<string, string>, web: boolean) {
           await supa('/auth/v1/resend', { type: 'signup', email });
           throw new Fail(403, 'email_not_verified', 'Your email is not verified yet. We sent you a new code.');
         }
+        if (e instanceof Fail && e.code === 'user_banned')
+          throw new Fail(403, 'suspended', 'This account is suspended. Contact support if you think this is a mistake.');
         return or(401, 'invalid_credentials', 'Incorrect email or password.')(e);
       }
     }

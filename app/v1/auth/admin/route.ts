@@ -29,6 +29,16 @@ const CALLS: Record<string, (b: any) => [string, object]> = {
   revoke: (b) => ['admin_revoke', { p_player: uuid(b.player), p_game: text(b.game, 64) }],
   'reset-name': (b) => ['admin_reset_name', { p_player: uuid(b.player) }],
   'clear-picture': (b) => ['admin_clear_picture', { p_player: uuid(b.player) }],
+  suspend: (b) => [
+    'admin_suspend',
+    { p_player: uuid(b.player), p_reason: text(b.reason, 300), p_days: Number.isInteger(b.days) && b.days > 0 && b.days <= 3650 ? b.days : null },
+  ],
+  unsuspend: (b) => ['admin_unsuspend', { p_player: uuid(b.player) }],
+  banner: () => ['admin_banner', {}],
+  'banner-save': (b) => [
+    'admin_banner_save',
+    { p_message: b.active === true ? text(b.message, 200) : String(b.message ?? '').slice(0, 200), p_tone: b.tone === 'warning' ? 'warning' : 'info', p_active: b.active === true },
+  ],
   'news-save': (b) => ['admin_news_save', { p_id: b.id ? uuid(b.id) : null, p_title: text(b.title, 120), p_body: text(b.body, 10000) }],
   'news-delete': (b) => ['admin_news_delete', { p_id: uuid(b.id) }],
 };

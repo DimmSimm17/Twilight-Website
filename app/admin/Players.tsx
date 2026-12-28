@@ -12,6 +12,8 @@ type Player = {
   last_sign_in_at: string | null;
   name_changed_at: string | null;
   picture: boolean;
+  admin: boolean;
+  suspended: { reason: string; until: string | null } | null;
   games: (Game & { source: string; until: string | null })[];
 };
 
@@ -54,6 +56,16 @@ export default function Players() {
     void run(
       { op: 'grant', player: player.id, game: f.get('game'), source: f.get('source'), days: Number(f.get('days')) || null },
       `Given to ${player.username}.`,
+    );
+  }
+
+  function suspend(e: FormEvent<HTMLFormElement>, player: Player) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    if (!window.confirm(`Suspend ${player.username}?`)) return;
+    void run(
+      { op: 'suspend', player: player.id, reason: f.get('reason'), days: Number(f.get('days')) || null },
+      `${player.username} is suspended.`,
     );
   }
 
@@ -111,6 +123,24 @@ export default function Players() {
               <label>Type<select name="source"><option value="gift">Gift</option><option value="early_access">Early access</option></select></label>
               <label>Days (empty = forever)<input name="days" type="number" min={1} max={3650} /></label>
               <button disabled={busy}>Give game</button>
+            </form>
+          )}
+          {player.suspended && (
+            <div className="owned">
+              <span>
+                Suspended {player.suspended.until ? `until ${new Date(player.suspended.until).toLocaleString()}` : 'for good'}
+                <small>{player.suspended.reason}</small>
+              </span>
+              <button disabled={busy} onClick={() => run({ op: 'unsuspend', player: player.id }, `${player.username} can sign in again.`)}>
+                Lift suspension
+              </button>
+            </div>
+          )}
+          {!player.suspended && !player.admin && (
+            <form className="give" onSubmit={(e) => suspend(e, player)}>
+              <label>Reason (only admins see this)<input name="reason" maxLength={300} required /></label>
+              <label>Suspend for<select name="days" defaultValue="7"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="0">For good</option></select></label>
+              <button disabled={busy}>Suspend</button>
             </form>
           )}
         </section>

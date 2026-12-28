@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import Banner from './Banner';
 import Footer from './Footer';
 import Header from './Header';
 import { LanguageProvider } from '../lib/i18n';
@@ -31,9 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={archivo.variable}>
       <body>
         <LanguageProvider>
-          <Header />
-          {children}
-          <Footer />
+          <Banner />
+          <div className="site">
+            <Header />
+            {children}
+            <Footer />
+          </div>
         </LanguageProvider>
       </body>
     </html>

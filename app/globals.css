@@ -176,6 +176,28 @@ body {
   min-height: 100svh;
 }
 
+.site {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.banner {
+  margin: 0;
+  padding: 0.7rem 1.25rem;
+  background: var(--tw-purple);
+  color: var(--bg);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.banner--warning {
+  background: #ffcb6b;
+}
+
 main {
   flex: 1 0 auto;
 }

@@ -16,6 +16,7 @@ const SECTIONS: Section[] = [
       'Your game library, and your progress, items, stats and settings in our games.',
       'Technical details that our service providers record when you connect, such as your IP address, browser type and the time of your visit.',
       'Anything you send us when you contact us.',
+      'Notes about any action we take on your account, such as a suspension and the reason for it.',
     ],
     after: 'Please don’t put your real name, address or phone number in your username or profile picture.',
   },

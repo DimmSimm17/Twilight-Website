@@ -250,6 +250,7 @@ QR code|Código QR|QR code|QR-Code|QRコード
 Turn on|Activar|Activer|Aktivieren|有効にする
 Turn off|Desactivar|Désactiver|Deaktivieren|無効にする
 Set up|Configurar|Configurer|Einrichten|設定する
+This account is suspended. Contact support if you think this is a mistake.|Esta cuenta está suspendida. Contacta con el equipo de ayuda si crees que es un error.|Ce compte est suspendu. Contactez l’assistance si vous pensez qu’il s’agit d’une erreur.|Dieses Konto ist gesperrt. Wende dich an den Support, wenn du das für einen Fehler hältst.|このアカウントは停止されています。誤りだと思われる場合は、サポートにお問い合わせください。
 `
   .trim()
   .split('\n')
