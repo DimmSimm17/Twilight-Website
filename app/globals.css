@@ -54,7 +54,7 @@ h2 {
   position: absolute;
   top: 1rem;
   right: 1.25rem;
-  z-index: 5;
+  z-index: 7;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -170,6 +170,29 @@ button.top__signin {
   object-fit: cover;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+main.auth {
+  min-height: 0;
+}
+
+main.acct > .top__signin {
+  place-self: start;
+}
+
+main.acct .row button {
+  flex: none;
+  white-space: nowrap;
+}
+
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -229,7 +252,6 @@ summary:focus-visible {
 }
 
 .soon {
-  min-height: calc(100svh - 118px);
   display: grid;
   place-content: center;
   justify-items: center;
@@ -265,7 +287,6 @@ summary:focus-visible {
 }
 
 .page {
-  min-height: 78svh;
   padding-block: 7rem 4rem;
 }
 
@@ -463,33 +484,154 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .top__name,
-  .top__get {
+  .top__name {
     display: none;
+  }
+
+  .top__item {
+    position: static;
+  }
+
+  .menu {
+    max-width: calc(100vw - 2rem);
+    max-height: 60svh;
+  }
+
+  main.acct {
+    padding-inline: 1.25rem;
+  }
+
+  main.acct input {
+    font-size: 1rem;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 720px) {
+  .top {
+    top: 0.75rem;
+    right: 1rem;
+    gap: 0.5rem;
+  }
+
+  .top__signin {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  button.top__signin {
+    font-size: 0.875rem;
+  }
+
+  .top__wait {
+    width: 76px;
+  }
+
   .nav {
-    top: 3.9rem;
-    gap: 1.25rem;
+    top: 3.75rem;
+    left: 0;
+    right: 0;
+    gap: 1.5rem;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav a:not(.nav__logo) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .nav__logo {
     position: absolute;
-    top: -2.8rem;
-    left: 0;
+    top: -2.85rem;
+    left: 0.75rem;
+  }
+
+  .soon {
+    padding-top: 9rem;
+  }
+
+  .soon p {
+    text-wrap: balance;
   }
 
   .page {
-    padding-top: 8rem;
+    padding-top: 9rem;
   }
 
   main.auth {
+    align-items: flex-start;
     padding: 8rem 1rem 2rem;
   }
 
+  main.auth .auth__card {
+    margin-block: 0;
+    padding: 24px 20px;
+  }
+
+  main.auth .auth__header {
+    gap: 4px;
+  }
+
+  main.auth .auth__logo {
+    height: 96px;
+  }
+
   main.acct {
-    padding-top: 9rem;
+    padding-top: 8.5rem;
+  }
+
+  main.acct .card {
+    padding: 1.1rem;
+  }
+
+  main.acct > nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  main.acct > nav strong {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  main.acct > nav button {
+    flex: 1;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    text-align: center;
+  }
+
+  main.acct > nav button[aria-current] {
+    border-color: var(--tw-purple);
+  }
+
+  .foot__in {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1rem 1.5rem;
+  }
+
+  .foot nav a {
+    padding-block: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .top {
+    right: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .top__signin,
+  button.top__signin {
+    padding-inline: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .nav__logo img {
+    width: 58px;
   }
 }
