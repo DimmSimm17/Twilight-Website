@@ -1,19 +1,6 @@
-export type Post = {
-  id: string;
-  date: string;
-  title: string;
-  text: string[];
-  image?: string;
-};
+import { supa } from './supabase';
 
-export const posts: Post[] = [
-  {
-    id: 'new-website',
-    date: '2026-12-29',
-    title: 'Our website has a new look',
-    text: [
-      'You can now upload a profile picture, read our news here and find help on the Support page.',
-      'The store is still coming soon. We’ll post here when it opens.',
-    ],
-  },
-];
+export type Post = { id: string; title: string; body: string; posted: string };
+
+export const loadNews = (): Promise<Post[]> =>
+  supa('/rest/v1/news?select=id,title,body,posted&order=created_at.desc&limit=50', undefined, undefined, 'GET');

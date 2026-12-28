@@ -234,6 +234,22 @@ Signed-in devices|Dispositivos con sesión iniciada|Appareils connectés|Angemel
 Lost a device, or used a shared computer? Sign out everywhere except here. It can take up to an hour to finish.|¿Perdiste un dispositivo o usaste un ordenador compartido? Cierra la sesión en todas partes menos aquí. Puede tardar hasta una hora.|Un appareil perdu ou un ordinateur partagé ? Déconnectez-vous partout sauf ici. Cela peut prendre jusqu’à une heure.|Gerät verloren oder gemeinsamen Computer genutzt? Melde dich überall außer hier ab. Das kann bis zu einer Stunde dauern.|端末の紛失や共有パソコンの利用時に、この端末以外からログアウトできます。完了まで最大1時間かかることがあります。
 Sign out other devices|Cerrar sesión en otros dispositivos|Déconnecter les autres appareils|Andere Geräte abmelden|他の端末からログアウト
 Your other devices have been signed out.|Se ha cerrado la sesión en tus otros dispositivos.|Vos autres appareils ont été déconnectés.|Deine anderen Geräte wurden abgemeldet.|他の端末からログアウトしました。
+Enter your authenticator code|Escribe el código de tu app|Saisissez le code de votre application|Authenticator-Code eingeben|認証アプリのコードを入力
+Open your authenticator app and type in the code for Twilight Games.|Abre tu app de autenticación y escribe el código de Twilight Games.|Ouvrez votre application d’authentification et saisissez le code de Twilight Games.|Öffne deine Authenticator-App und gib den Code für Twilight Games ein.|認証アプリを開き、Twilight Gamesのコードを入力してください。
+6-digit code from your app|Código de 6 dígitos de tu app|Code à 6 chiffres de votre application|6-stelliger Code aus deiner App|アプリの6桁のコード
+Authenticator code (only if you use one)|Código de tu app (solo si usas una)|Code de l’application (si vous en utilisez une)|Authenticator-Code (nur falls du einen nutzt)|認証アプリのコード（利用中の場合のみ）
+Your authenticator code was missing or wrong. Request a new email code and try again.|El código de tu app falta o es incorrecto. Pide un nuevo código por correo e inténtalo de nuevo.|Le code de votre application est manquant ou incorrect. Demandez un nouveau code par e-mail et réessayez.|Dein Authenticator-Code fehlte oder war falsch. Fordere einen neuen E-Mail-Code an und versuche es erneut.|認証アプリのコードがないか、間違っています。新しいメールコードをリクエストして、もう一度お試しください。
+Sign out, then sign in again with the code from your authenticator app.|Cierra sesión y vuelve a entrar con el código de tu app de autenticación.|Déconnectez-vous, puis reconnectez-vous avec le code de votre application d’authentification.|Melde dich ab und mit dem Code aus deiner Authenticator-App wieder an.|一度ログアウトし、認証アプリのコードを使ってログインし直してください。
+Your authenticator app is already on.|Tu app de autenticación ya está activada.|Votre application d’authentification est déjà activée.|Deine Authenticator-App ist bereits aktiviert.|認証アプリはすでに有効です。
+Authenticator app turned on.|App de autenticación activada.|Application d’authentification activée.|Authenticator-App aktiviert.|認証アプリを有効にしました。
+Authenticator app turned off.|App de autenticación desactivada.|Application d’authentification désactivée.|Authenticator-App deaktiviert.|認証アプリを無効にしました。
+On. You need a code from your app to sign in on this website.|Activada. Necesitas un código de tu app para iniciar sesión en esta web.|Activée. Un code de votre application est requis pour vous connecter à ce site.|Aktiviert. Zum Anmelden auf dieser Website brauchst du einen Code aus deiner App.|有効です。このサイトへのログインにはアプリのコードが必要です。
+Use a code from an app like Google Authenticator when you sign in on this website.|Usa un código de una app como Google Authenticator al iniciar sesión en esta web.|Utilisez un code d’une application comme Google Authenticator pour vous connecter à ce site.|Nutze beim Anmelden auf dieser Website einen Code aus einer App wie Google Authenticator.|このサイトへのログイン時に、Google Authenticatorなどのアプリのコードを使用します。
+Scan this with your authenticator app, or type in the key.|Escanéalo con tu app de autenticación o escribe la clave.|Scannez ce code avec votre application ou saisissez la clé.|Scanne dies mit deiner Authenticator-App oder gib den Schlüssel ein.|認証アプリで読み取るか、キーを入力してください。
+QR code|Código QR|QR code|QR-Code|QRコード
+Turn on|Activar|Activer|Aktivieren|有効にする
+Turn off|Desactivar|Désactiver|Deaktivieren|無効にする
+Set up|Configurar|Configurer|Einrichten|設定する
 `
   .trim()
   .split('\n')

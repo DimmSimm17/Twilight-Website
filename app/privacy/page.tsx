@@ -49,7 +49,7 @@ const SECTIONS: Section[] = [
   },
   {
     title: 'Cookies and browser storage',
-    text: ['This website uses one cookie to keep you signed in for up to 30 days. It also saves your username and language choice in your browser. We don’t use advertising or tracking cookies.'],
+    text: ['This website uses a cookie to keep you signed in for up to 30 days, and a short-lived one while you finish signing in with an authenticator app. It also saves your username and language choice in your browser. We don’t use advertising or tracking cookies.'],
   },
   {
     title: 'How long we keep it',
@@ -91,7 +91,7 @@ export default function Privacy() {
   return (
     <Legal
       title="Privacy policy"
-      intro="This policy explains what information Twilight Games collects when you use our website, launcher and games, and what we do with it. In this policy, “we” means the business named under Contact us."
+      intro="This policy explains what information Twilight Games collects when you use our website, launcher and games, and what we do with it. In this policy, “we” means Twilight Games."
       sections={SECTIONS}
     />
   );

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { findFactor, passFactor } from '../../../../lib/mfa';
 import { Fail, supa } from '../../../../lib/supabase';
 import { validateEmail, validatePassword, validateUsername } from '../../../../lib/validation';
 
@@ -19,10 +20,10 @@ export async function POST(req: NextRequest) {
     token = s.refresh_token;
 
     const confirmPassword = async () => {
-      s = await supa('/auth/v1/token?grant_type=password', { email: s.user.email, password: String(b.current ?? '') }).catch((e) => {
+      const check = await supa('/auth/v1/token?grant_type=password', { email: s.user.email, password: String(b.current ?? '') }).catch((e) => {
         throw e.code === 'rate_limited' ? e : new Fail(400, 'invalid_credentials', 'Your current password is incorrect.');
       });
-      token = s.refresh_token;
+      await supa('/auth/v1/logout?scope=local', undefined, check.access_token).catch(() => undefined);
     };
 
     if (b.op === 'username') {
@@ -32,6 +33,24 @@ export async function POST(req: NextRequest) {
         if (e.code === 'P0001') throw new Fail(400, 'validation', 'You can only change your name every 2 weeks.');
         throw e.code === '23505' ? new Fail(409, 'username_taken', 'That username is taken.') : e;
       });
+    } else if (b.op === 'mfa-start') {
+      const user = await supa('/auth/v1/user', undefined, s.access_token, 'GET');
+      const factors: any[] = user.factors ?? [];
+      if (factors.some((f) => f.status === 'verified')) throw new Fail(400, 'validation', 'Your authenticator app is already on.');
+      for (const f of factors) await supa(`/auth/v1/factors/${f.id}`, undefined, s.access_token, 'DELETE');
+      const made = await supa('/auth/v1/factors', { factor_type: 'totp', friendly_name: 'Authenticator app', issuer: 'Twilight Games' }, s.access_token);
+      return reply({ id: made.id, qr: made.totp.qr_code, secret: made.totp.secret });
+    } else if (b.op === 'mfa-confirm') {
+      if (!/^[0-9a-f-]{36}$/i.test(String(b.id))) throw new Fail(400, 'validation', 'Some of the details are not valid. Please check them.');
+      s = { ...s, ...(await passFactor(s.access_token, b.id, String(b.code ?? ''))) };
+      token = s.refresh_token;
+    } else if (b.op === 'mfa-off') {
+      const factor = await findFactor(s.access_token);
+      if (factor) {
+        s = { ...s, ...(await passFactor(s.access_token, factor, String(b.code ?? ''))) };
+        token = s.refresh_token;
+        await supa(`/auth/v1/factors/${factor}`, undefined, s.access_token, 'DELETE');
+      }
     } else if (b.op === 'sign-out-others') {
       await supa('/auth/v1/logout?scope=others', undefined, s.access_token);
     } else if (b.op === 'avatar') {
@@ -73,7 +92,8 @@ export async function POST(req: NextRequest) {
     const get = (path: string) => supa(path, undefined, s.access_token, 'GET');
     const [profile] = await get(`/rest/v1/profiles?select=username,avatar,name_changed_at,email_changed_at&id=eq.${s.user.id}`);
     const [row] = await get('/rest/v1/account_details?select=data');
-    return reply({ id: s.user.id, email: s.user.email, created: s.user.created_at, username: profile?.username, avatar: profile?.avatar ?? null, nameChangedAt: profile?.name_changed_at, emailChangedAt: profile?.email_changed_at, details: row?.data ?? {} });
+    const twoFactor = !!(await findFactor(s.access_token));
+    return reply({ twoFactor, id: s.user.id, email: s.user.email, created: s.user.created_at, username: profile?.username, avatar: profile?.avatar ?? null, nameChangedAt: profile?.name_changed_at, emailChangedAt: profile?.email_changed_at, details: row?.data ?? {} });
   } catch (e) {
     const f = e instanceof Fail ? e : new Fail(500, 'unknown', 'Something went wrong.');
     return reply({ error: { code: f.code, message: f.message } }, f.status);

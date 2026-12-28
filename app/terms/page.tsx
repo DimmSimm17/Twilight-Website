@@ -80,7 +80,7 @@ export default function Terms() {
   return (
     <Legal
       title="Terms of use"
-      intro="These terms apply when you use the Twilight Games website, launcher and games. By making an account, you agree to them. In these terms, “we” means the business named under Contact us."
+      intro="These terms apply when you use the Twilight Games website, launcher and games. By making an account, you agree to them. In these terms, “we” means Twilight Games."
       sections={SECTIONS}
     />
   );

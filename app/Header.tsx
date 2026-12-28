@@ -12,7 +12,7 @@ const LINKS = [['/', 'Store'], ['/news', 'News'], ['/support', 'Support']];
 export default function Header() {
   const { lang, setLang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<{ username: string; avatar?: string | null } | null | undefined>(undefined); 
+  const [user, setUser] = useState<{ username: string; avatar?: string | null; admin?: boolean } | null | undefined>(undefined); 
   const [open, setOpen] = useState<'lang' | 'user' | null>(null);
 
   useEffect(() => { setOpen(null);
@@ -70,6 +70,7 @@ export default function Header() {
           {open === 'user' && (
             <div className="menu">
               <Link href="/account" onClick={() => setOpen(null)}>{t('Account')}</Link>
+              {user.admin && <Link href="/admin" onClick={() => setOpen(null)}>Admin</Link>}
               <button onClick={async () => { await auth.signOut(); setUser(null); setOpen(null); }}>
                 {t('Sign Out')}
               </button>

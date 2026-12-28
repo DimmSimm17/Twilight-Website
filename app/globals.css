@@ -535,7 +535,9 @@ summary:focus-visible {
     padding-inline: 1.25rem;
   }
 
-  main.acct input {
+  main.acct input,
+  main.acct textarea,
+  main.acct select {
     font-size: 1rem;
   }
 }

@@ -33,5 +33,6 @@ const FRIENDLY: Record<string, string> = {
   email_address_not_authorized: 'We cannot send email to that address yet. Try another one.',
   signup_disabled: 'Creating accounts is switched off right now. Please try again later.',
   validation_failed: 'Some of the details are not valid. Please check them.',
+  insufficient_aal: 'Sign out, then sign in again with the code from your authenticator app.',
   PGRST202: 'Account servers are not set up correctly yet. Please try again later.',
 };

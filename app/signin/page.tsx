@@ -17,7 +17,7 @@ import { legalReady } from '../../lib/legal';
 import PasswordInput from '../PasswordInput';
 import './auth.css';
 
-type View = 'signin' | 'register' | 'verify' | 'forgot' | 'reset';
+type View = 'signin' | 'register' | 'verify' | 'forgot' | 'reset' | 'mfa';
 type SignInStep = 'email' | 'password';
 
 type FieldProps = {
@@ -63,6 +63,7 @@ const TITLES: Record<View, string> = {
   verify: 'Verify your email',
   forgot: 'Reset your password',
   reset: 'Choose a new password',
+  mfa: 'Enter your authenticator code',
 };
 
 export default function SignInPage() {
@@ -80,6 +81,7 @@ export default function SignInPage() {
   const [confirm, setConfirm] = useState('');
   const [code, setCode] = useState('');
 
+  const [app, setApp] = useState('');
   const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -96,6 +98,7 @@ export default function SignInPage() {
     setPassword('');
     setConfirm('');
     setCode('');
+    setApp('');
   }
 
   useEffect(() => {
@@ -182,10 +185,34 @@ export default function SignInPage() {
       () => auth.signIn({ email, password }),
       onSignedIn,
       (failure) => {
+        if (failure.code === 'mfa_required') {
+          go('mfa');
+          return true;
+        }
         if (failure.code !== 'email_not_verified') return false;
 
         go('verify', failure.message);
         return true;
+      },
+    );
+  }
+
+  function submitCode(e: FormEvent) {
+    e.preventDefault();
+
+    if (busy) return;
+
+    if (hasErrors({ code: isVerificationCode(code) ? null : 'Enter the 6-digit code.' })) return;
+
+    void run(
+      () => auth.passCode({ code }),
+      onSignedIn,
+      (failure) => {
+        setCode('');
+        if (failure.code !== 'session_expired') return false;
+
+        go('signin');
+        return false;
       },
     );
   }
@@ -264,7 +291,7 @@ export default function SignInPage() {
     }
 
     void run(
-      () => auth.resetPassword({ email, code, password }),
+      () => auth.resetPassword({ email, code, password, app }),
       () => go('signin', 'Password updated. Sign in with your new password.'),
     );
   }
@@ -412,6 +439,33 @@ export default function SignInPage() {
                   {t('Create an account')}
                 </button>
               </span>
+            </div>
+          </form>
+        )}
+
+        {view === 'mfa' && (
+          <form className="auth__fields" onSubmit={submitCode} noValidate>
+            <p className="auth__lead">{t('Open your authenticator app and type in the code for Twilight Games.')}</p>
+
+            <Field
+              label="6-digit code from your app"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              autoFocus
+              value={code}
+              error={errors['code']}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+            />
+
+            <button type="submit" className="btn btn--primary" disabled={busy}>
+              {submitLabel('Sign in')}
+            </button>
+
+            <div className="auth__links auth__links--center">
+              <button type="button" className="link" disabled={busy} onClick={() => go('signin')}>
+                {t('Back to sign in')}
+              </button>
             </div>
           </form>
         )}
@@ -573,6 +627,15 @@ export default function SignInPage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
+
+            <Field
+              label="Authenticator code (only if you use one)"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={6}
+              value={app}
+              onChange={(e) => setApp(e.target.value.replace(/\D/g, ''))}
+            />
 
             <button
               type="submit"

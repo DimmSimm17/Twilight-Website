@@ -21,7 +21,8 @@ export default function Legal({ title, intro, sections }: { title: string; intro
         ))}
         <section>
           <h2>Contact us</h2>
-          <p>{legal.owner}, trading as Twilight Games</p>
+          <p>{legal.owner ? `${legal.owner}, trading as Twilight Games` : 'Twilight Games'}</p>
+          <p>{legal.state}, Australia</p>
           <p><a href={`mailto:${legal.email}`}>{legal.email}</a></p>
         </section>
       </div>

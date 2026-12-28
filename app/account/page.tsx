@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { auth } from '../../lib/auth';
 import { LANGUAGES, useT } from '../../lib/i18n';
 import PasswordInput from '../PasswordInput';
+import Authenticator from './Authenticator';
 import Picture from './Picture';
 import './account.css';
 
@@ -154,7 +155,8 @@ export default function Account() {
               <p>{t('Lost a device, or used a shared computer? Sign out everywhere except here. It can take up to an hour to finish.')}</p>
               <button type="button" disabled={busy} onClick={signOutOthers}>{t('Sign out other devices')}</button>
             </section>
-            {['Email codes', 'Authenticator app', 'SMS codes'].map((name) => (
+            <Authenticator on={me.twoFactor} busy={busy} call={call} onDone={(next, message) => { setMe(next); setMsg(message); }} />
+            {['Email codes', 'SMS codes'].map((name) => (
               <section className="card row" key={name}>
                 <h2>{t(`Two-factor: ${name}`)}</h2>
                 <button disabled>{t('Coming soon')}</button>
