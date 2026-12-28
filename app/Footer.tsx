@@ -8,9 +8,7 @@ export default function Footer() {
         <span>&copy; {new Date().getFullYear()} Twilight Games</span>
         <nav>
           <Link href="/"><T>Store</T></Link>
-          <Link href="/item/launcher"><T>Launcher</T></Link>
           <Link href="/support"><T>Support</T></Link>
-          <Link href="/account"><T>Account</T></Link>
         </nav>
       </div>
     </footer>
