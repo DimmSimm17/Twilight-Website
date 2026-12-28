@@ -1,6 +1,6 @@
 export const legal = {
   owner: '',
-  email: '',
+  email: 'support@twilightgames.com',
   state: '',
   minimumAge: 13,
   updated: '2026-12-29',
