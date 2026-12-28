@@ -32,6 +32,8 @@ export async function POST(req: NextRequest) {
         if (e.code === 'P0001') throw new Fail(400, 'validation', 'You can only change your name every 2 weeks.');
         throw e.code === '23505' ? new Fail(409, 'username_taken', 'That username is taken.') : e;
       });
+    } else if (b.op === 'sign-out-others') {
+      await supa('/auth/v1/logout?scope=others', undefined, s.access_token);
     } else if (b.op === 'avatar') {
       const image = b.image ?? null;
       if (image !== null && (typeof image !== 'string' || image.length > 60000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(image)))

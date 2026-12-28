@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useState } from 'react';
 import type { FormEvent, InputHTMLAttributes } from 'react';
@@ -12,6 +13,7 @@ import {
 } from '../../lib/validation';
 import { auth } from '../../lib/auth';
 import { useT } from '../../lib/i18n';
+import { legalReady } from '../../lib/legal';
 import PasswordInput from '../PasswordInput';
 import './auth.css';
 
@@ -457,6 +459,14 @@ export default function SignInPage() {
             >
               {submitLabel('Create account')}
             </button>
+
+            {legalReady && (
+              <p className="agree">
+                {t('By creating an account, you agree to our terms. Our privacy policy explains how we use your information.')}{' '}
+                <Link href="/terms" target="_blank">{t('Terms of use')}</Link>{' · '}
+                <Link href="/privacy" target="_blank">{t('Privacy policy')}</Link>
+              </p>
+            )}
 
             <div className="auth__links auth__links--center">
               <button

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { legal } from '../../lib/legal';
 import T from '../T';
 
 export const metadata: Metadata = { title: 'Support' };
 
-const EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
+const EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || legal.email;
 
 const QUESTIONS = [
   ['I didn’t get my verification code', 'Check your spam folder first. If it isn’t there, choose Resend code.'],

@@ -450,6 +450,40 @@ summary:focus-visible {
   color: #fff;
 }
 
+.legal__date {
+  margin: 0.75rem 0 2rem;
+  color: var(--text-muted);
+}
+
+.legal p,
+.legal li {
+  line-height: 1.65;
+}
+
+.legal h2 {
+  margin: 2.25rem 0 0.75rem;
+}
+
+.legal ul {
+  padding-inline-start: 1.25rem;
+}
+
+.legal li {
+  margin-bottom: 0.5rem;
+}
+
+.legal a,
+.agree a {
+  color: var(--tw-blue);
+}
+
+.agree {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .foot {
   border-top: 1px solid var(--border);
   color: var(--text-muted);

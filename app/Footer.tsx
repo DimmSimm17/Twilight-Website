@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { legalReady } from '../lib/legal';
 import { socials } from '../lib/socials';
 import T from './T';
 
@@ -20,6 +21,8 @@ export default function Footer() {
           <Link href="/"><T>Store</T></Link>
           <Link href="/news"><T>News</T></Link>
           <Link href="/support"><T>Support</T></Link>
+          {legalReady && <Link href="/privacy"><T>Privacy policy</T></Link>}
+          {legalReady && <Link href="/terms"><T>Terms of use</T></Link>}
         </nav>
       </div>
     </footer>

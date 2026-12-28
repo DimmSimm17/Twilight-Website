@@ -226,6 +226,14 @@ We cannot send email to that address yet. Try another one.|Aún no podemos envia
 Creating accounts is switched off right now. Please try again later.|La creación de cuentas está desactivada ahora mismo. Inténtalo más tarde.|La création de comptes est désactivée pour le moment. Réessayez plus tard.|Die Kontoerstellung ist derzeit deaktiviert. Versuche es später erneut.|現在、アカウントの作成を停止しています。後でもう一度お試しください。
 Some of the details are not valid. Please check them.|Algunos datos no son válidos. Revísalos.|Certaines informations ne sont pas valides. Vérifiez-les.|Einige Angaben sind ungültig. Bitte prüfe sie.|入力内容に誤りがあります。ご確認ください。
 Account servers are not set up correctly yet. Please try again later.|Los servidores de cuentas aún no están bien configurados. Inténtalo más tarde.|Les serveurs de comptes ne sont pas encore bien configurés. Réessayez plus tard.|Die Kontoserver sind noch nicht richtig eingerichtet. Versuche es später erneut.|アカウントサーバーの設定が完了していません。後でもう一度お試しください。
+Privacy policy|Política de privacidad|Politique de confidentialité|Datenschutzerklärung|プライバシーポリシー
+Terms of use|Términos de uso|Conditions d’utilisation|Nutzungsbedingungen|利用規約
+Last updated:|Última actualización:|Dernière mise à jour :|Zuletzt aktualisiert:|最終更新日：
+By creating an account, you agree to our terms. Our privacy policy explains how we use your information.|Al crear una cuenta, aceptas nuestros términos. Nuestra política de privacidad explica cómo usamos tu información.|En créant un compte, vous acceptez nos conditions. Notre politique de confidentialité explique comment nous utilisons vos informations.|Mit dem Erstellen eines Kontos stimmst du unseren Bedingungen zu. In der Datenschutzerklärung steht, wie wir deine Daten verwenden.|アカウントを作成すると、利用規約に同意したことになります。情報の取り扱いはプライバシーポリシーをご覧ください。
+Signed-in devices|Dispositivos con sesión iniciada|Appareils connectés|Angemeldete Geräte|ログイン中の端末
+Lost a device, or used a shared computer? Sign out everywhere except here. It can take up to an hour to finish.|¿Perdiste un dispositivo o usaste un ordenador compartido? Cierra la sesión en todas partes menos aquí. Puede tardar hasta una hora.|Un appareil perdu ou un ordinateur partagé ? Déconnectez-vous partout sauf ici. Cela peut prendre jusqu’à une heure.|Gerät verloren oder gemeinsamen Computer genutzt? Melde dich überall außer hier ab. Das kann bis zu einer Stunde dauern.|端末の紛失や共有パソコンの利用時に、この端末以外からログアウトできます。完了まで最大1時間かかることがあります。
+Sign out other devices|Cerrar sesión en otros dispositivos|Déconnecter les autres appareils|Andere Geräte abmelden|他の端末からログアウト
+Your other devices have been signed out.|Se ha cerrado la sesión en tus otros dispositivos.|Vos autres appareils ont été déconnectés.|Deine anderen Geräte wurden abgemeldet.|他の端末からログアウトしました。
 `
   .trim()
   .split('\n')

@@ -75,6 +75,10 @@ export default function Account() {
     if (await call({ op: 'avatar', image })) window.location.reload();
   }
 
+  async function signOutOthers() {
+    if (await call({ op: 'sign-out-others' })) setMsg('Your other devices have been signed out.');
+  }
+
   const close = () => { setEdit(null); setReady(false); setMsg(''); };
   const nextChange = (last: string | null, days: number) => {
     const next = last ? Date.parse(last) + days * 864e5 : 0;
@@ -145,6 +149,11 @@ export default function Account() {
               <div className="grid">{input('Current password', 'current', 'password')}{input('New password', 'password', 'password')}</div>
               <button disabled={busy}>{t('Update password')}</button>
             </form>
+            <section className="card">
+              <h2>{t('Signed-in devices')}</h2>
+              <p>{t('Lost a device, or used a shared computer? Sign out everywhere except here. It can take up to an hour to finish.')}</p>
+              <button type="button" disabled={busy} onClick={signOutOthers}>{t('Sign out other devices')}</button>
+            </section>
             {['Email codes', 'Authenticator app', 'SMS codes'].map((name) => (
               <section className="card row" key={name}>
                 <h2>{t(`Two-factor: ${name}`)}</h2>
