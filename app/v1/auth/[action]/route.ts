@@ -57,7 +57,7 @@ async function handle(action: string, b: Record<string, string>) {
         throw new Fail(409, 'username_taken', 'That username is taken.');
       const made = await supa('/auth/v1/signup', { email, password: b.password, data: { username: b.username } })
         .catch((e) => {
-          if (e instanceof Fail && e.code === 'user_already_exists') throw taken;
+          if (e instanceof Fail && (e.code === 'user_already_exists' || e.code === 'email_exists')) throw taken;
           throw e;
         });
       // Supabase hides existing accounts by returning a user with no identities.
