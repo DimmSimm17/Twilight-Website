@@ -250,7 +250,53 @@ QR code|Código QR|QR code|QR-Code|QRコード
 Turn on|Activar|Activer|Aktivieren|有効にする
 Turn off|Desactivar|Désactiver|Deaktivieren|無効にする
 Set up|Configurar|Configurer|Einrichten|設定する
+Report a player|Denunciar a un jugador|Signaler un joueur|Spieler melden|プレイヤーを報告
+Tell us if someone is breaking the rules. We don’t tell them who reported them.|Avísanos si alguien incumple las normas. No le diremos quién lo ha denunciado.|Dites-nous si quelqu’un enfreint les règles. Nous ne lui dirons pas qui l’a signalé.|Sag uns, wenn jemand gegen die Regeln verstößt. Wir verraten nicht, wer die Meldung gemacht hat.|ルールに違反している人がいたらお知らせください。報告者が相手に伝わることはありません。
+If someone is in danger, contact your local emergency services first.|Si alguien está en peligro, llama primero a los servicios de emergencia.|Si quelqu’un est en danger, contactez d’abord les services d’urgence.|Wenn jemand in Gefahr ist, wende dich zuerst an den Notruf.|誰かに危険が迫っている場合は、まず地域の緊急通報先に連絡してください。
+Sign in to report a player.|Inicia sesión para denunciar a un jugador.|Connectez-vous pour signaler un joueur.|Melde dich an, um einen Spieler zu melden.|プレイヤーを報告するにはログインしてください。
+Thanks, your report has been sent. We’ll look into it.|Gracias, hemos recibido tu denuncia. La revisaremos.|Merci, votre signalement a été envoyé. Nous allons l’examiner.|Danke, deine Meldung wurde gesendet. Wir sehen sie uns an.|報告を送信しました。内容を確認します。
+Report someone else|Denunciar a otra persona|Signaler quelqu’un d’autre|Jemand anderen melden|別の人を報告
+Their username|Su nombre de usuario|Son nom d’utilisateur|Benutzername der Person|相手のユーザー名
+What’s wrong?|¿Qué ocurre?|Quel est le problème ?|Was ist das Problem?|報告の理由
+Choose a reason|Elige un motivo|Choisissez un motif|Grund wählen|理由を選択
+Choose a reason.|Elige un motivo.|Choisissez un motif.|Wähle einen Grund.|理由を選択してください。
+What happened? (optional)|¿Qué ha pasado? (opcional)|Que s’est-il passé ? (facultatif)|Was ist passiert? (optional)|何がありましたか？（任意）
+Send report|Enviar denuncia|Envoyer le signalement|Meldung senden|報告を送信
+Offensive username|Nombre de usuario ofensivo|Nom d’utilisateur offensant|Beleidigender Benutzername|不適切なユーザー名
+Offensive profile picture|Foto de perfil ofensiva|Photo de profil offensante|Beleidigendes Profilbild|不適切なプロフィール画像
+Cheating|Trampas|Triche|Schummeln|チート行為
+Bullying or threats|Acoso o amenazas|Harcèlement ou menaces|Mobbing oder Drohungen|いじめや脅迫
+Pretending to be someone else|Se hace pasar por otra persona|Usurpation d’identité|Gibt sich als jemand anderes aus|なりすまし
+Something else|Otra cosa|Autre chose|Etwas anderes|その他
+Send us a message|Envíanos un mensaje|Envoyez-nous un message|Schreib uns eine Nachricht|メッセージを送る
+Is another player breaking the rules?|¿Otro jugador incumple las normas?|Un autre joueur enfreint les règles ?|Verstößt ein anderer Spieler gegen die Regeln?|ルール違反のプレイヤーがいますか？
+Thanks, we’ve got your message. We’ll reply by email.|Gracias, hemos recibido tu mensaje. Te responderemos por correo.|Merci, nous avons bien reçu votre message. Nous vous répondrons par e-mail.|Danke, deine Nachricht ist angekommen. Wir antworten per E-Mail.|メッセージを受け取りました。メールで返信します。
+Send another message|Enviar otro mensaje|Envoyer un autre message|Weitere Nachricht senden|別のメッセージを送る
+We’ll reply to {email}.|Responderemos a {email}.|Nous répondrons à {email}.|Wir antworten an {email}.|{email}に返信します。
+What’s it about?|¿De qué se trata?|De quoi s’agit-il ?|Worum geht es?|お問い合わせの種類
+Choose a topic|Elige un tema|Choisissez un sujet|Thema wählen|種類を選択
+Choose a topic.|Elige un tema.|Choisissez un sujet.|Wähle ein Thema.|種類を選択してください。
+My account|Mi cuenta|Mon compte|Mein Konto|アカウント
+The launcher|El launcher|Le launcher|Der Launcher|ランチャー
+A game|Un juego|Un jeu|Ein Spiel|ゲーム
+Privacy or my information|Privacidad o mis datos|Confidentialité ou mes données|Datenschutz oder meine Daten|プライバシーや個人情報
+Your message|Tu mensaje|Votre message|Deine Nachricht|メッセージ
+Don’t include your password. We’ll never ask for it.|No incluyas tu contraseña. Nunca te la pediremos.|N’indiquez pas votre mot de passe. Nous ne vous le demanderons jamais.|Gib dein Passwort nicht an. Wir fragen nie danach.|パスワードは書かないでください。お尋ねすることはありません。
+Send message|Enviar mensaje|Envoyer le message|Nachricht senden|送信
+Wait for the bot check to finish, then try again.|Espera a que termine la comprobación antibots e inténtalo de nuevo.|Attendez la fin de la vérification anti-robot, puis réessayez.|Warte, bis die Bot-Prüfung fertig ist, und versuche es erneut.|ボット確認が終わってから、もう一度お試しください。
+We couldn’t check that you’re not a bot. Please try again.|No hemos podido comprobar que no eres un bot. Inténtalo de nuevo.|Nous n’avons pas pu vérifier que vous n’êtes pas un robot. Réessayez.|Wir konnten nicht prüfen, ob du ein Bot bist. Versuche es erneut.|ボットでないことを確認できませんでした。もう一度お試しください。
+Please create your account on the Twilight Games website.|Crea tu cuenta en la web de Twilight Games.|Créez votre compte sur le site de Twilight Games.|Bitte erstelle dein Konto auf der Website von Twilight Games.|Twilight Gamesのサイトでアカウントを作成してください。
+No player has that name.|Ningún jugador tiene ese nombre.|Aucun joueur ne porte ce nom.|Kein Spieler hat diesen Namen.|その名前のプレイヤーはいません。
+You can’t report yourself.|No puedes denunciarte a ti mismo.|Vous ne pouvez pas vous signaler vous-même.|Du kannst dich nicht selbst melden.|自分を報告することはできません。
+You’ve already reported this player. We’ll look into it.|Ya has denunciado a este jugador. Lo revisaremos.|Vous avez déjà signalé ce joueur. Nous allons examiner cela.|Du hast diesen Spieler schon gemeldet. Wir sehen es uns an.|このプレイヤーは報告済みです。内容を確認します。
+You’ve sent a lot today. Please try again tomorrow.|Has enviado muchos hoy. Inténtalo mañana.|Vous en avez envoyé beaucoup aujourd’hui. Réessayez demain.|Du hast heute schon viel gesendet. Versuche es morgen wieder.|本日の送信上限に達しました。明日もう一度お試しください。
+Type the player’s username.|Escribe el nombre de usuario del jugador.|Saisissez le nom d’utilisateur du joueur.|Gib den Benutzernamen des Spielers ein.|プレイヤーのユーザー名を入力してください。
+Tell us a bit more so we can help.|Cuéntanos un poco más para poder ayudarte.|Donnez-nous un peu plus de détails pour que nous puissions vous aider.|Erzähl uns etwas mehr, damit wir helfen können.|もう少し詳しく教えてください。
+That’s too long. Please shorten it.|Es demasiado largo. Acórtalo.|C’est trop long. Raccourcissez-le.|Das ist zu lang. Bitte kürze es.|長すぎます。短くしてください。
 This account is suspended. Contact support if you think this is a mistake.|Esta cuenta está suspendida. Contacta con el equipo de ayuda si crees que es un error.|Ce compte est suspendu. Contactez l’assistance si vous pensez qu’il s’agit d’une erreur.|Dieses Konto ist gesperrt. Wende dich an den Support, wenn du das für einen Fehler hältst.|このアカウントは停止されています。誤りだと思われる場合は、サポートにお問い合わせください。
+Rather use email?|¿Prefieres el correo?|Vous préférez l’e-mail ?|Lieber per E-Mail?|メールでのお問い合わせ：
+Your email address|Tu correo electrónico|Votre adresse e-mail|Deine E-Mail-Adresse|あなたのメールアドレス
+My account is suspended|Mi cuenta está suspendida|Mon compte est suspendu|Mein Konto ist gesperrt|アカウントの停止
 `
   .trim()
   .split('\n')

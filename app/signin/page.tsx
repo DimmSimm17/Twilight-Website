@@ -14,6 +14,7 @@ import {
 import { auth } from '../../lib/auth';
 import { useT } from '../../lib/i18n';
 import { legalReady } from '../../lib/legal';
+import Captcha, { captchaNeeded } from '../Captcha';
 import PasswordInput from '../PasswordInput';
 import './auth.css';
 
@@ -81,6 +82,8 @@ export default function SignInPage() {
   const [confirm, setConfirm] = useState('');
   const [code, setCode] = useState('');
 
+  const [captcha, setCaptcha] = useState('');
+  const [round, setRound] = useState(0);
   const [app, setApp] = useState('');
   const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -233,10 +236,18 @@ export default function SignInPage() {
       return;
     }
 
+    if (captchaNeeded && !captcha) {
+      setError('Wait for the bot check to finish, then try again.');
+      return;
+    }
+
     void run(
-      () => auth.register({ username, email, password }),
+      () => auth.register({ username, email, password, captcha }),
       () => go('verify', 'We sent a 6-digit code to {email}.'),
-    );
+    ).then(() => {
+      setCaptcha('');
+      setRound((n) => n + 1);
+    });
   }
 
   function submitVerify(e: FormEvent) {
@@ -505,6 +516,8 @@ export default function SignInPage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
+
+            <Captcha key={round} onToken={setCaptcha} />
 
             <button
               type="submit"

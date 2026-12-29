@@ -34,7 +34,7 @@ export const auth = {
     if (r.ok === true) current = Promise.resolve(remember(r.data));
     return r;
   },
-  register: (p: { username: string; email: string; password: string }) => post('register', p, none),
+  register: (p: { username: string; email: string; password: string; captcha: string }) => post('register', p, none),
   verifyEmail: (p: { email: string; code: string }) => post('verify-email', p, none),
   resendCode: (p: { email: string }) => post('resend-code', p, none),
   requestPasswordReset: (p: { email: string }) => post('request-reset', p, none),

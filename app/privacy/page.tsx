@@ -5,6 +5,8 @@ import Legal, { type Section } from '../Legal';
 
 export const metadata: Metadata = { title: 'Privacy policy' };
 
+const CAPTCHA = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+
 const SECTIONS: Section[] = [
   {
     title: 'What we collect',
@@ -15,7 +17,8 @@ const SECTIONS: Section[] = [
       'Your friends list and friend requests.',
       'Your game library, and your progress, items, stats and settings in our games.',
       'Technical details that our service providers record when you connect, such as your IP address, browser type and the time of your visit.',
-      'Anything you send us when you contact us.',
+      'Messages you send us, and reports you make about other players.',
+      'Reports other players make about you.',
       'Notes about any action we take on your account, such as a suspension and the reason for it.',
     ],
     after: 'Please don’t put your real name, address or phone number in your username or profile picture.',
@@ -43,7 +46,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Who we share it with',
     text: [
-      'We use other companies to run our services. Supabase stores accounts and game data, and Vercel hosts this website. An email provider delivers our messages. They handle your information so they can provide those services to us.',
+      'We use other companies to run our services. Supabase stores accounts and game data, and Vercel hosts this website. An email provider delivers our messages.' + (CAPTCHA ? ' Cloudflare checks that new accounts and support messages come from people, not bots, using technical details from your browser and your IP address.' : '') + ' They handle your information so they can provide those services to us.',
       'We may also share information when the law requires it, or when it’s needed to protect someone’s safety or our legal rights.',
       'These companies operate in countries including the United States, so your information may be stored or accessed outside Australia.',
     ],
@@ -54,7 +57,7 @@ const SECTIONS: Section[] = [
   },
   {
     title: 'How long we keep it',
-    text: ['We keep your information while you have an account. If you delete your account, your profile, friends list and game data are removed from our live database straight away. Copies may stay in backups and security logs for a limited time.'],
+    text: ['We keep your information while you have an account. If you delete your account, your profile, friends list, game data and signed-in support messages are removed from our live database straight away. Copies may stay in backups and security logs for a limited time.'],
   },
   {
     title: 'Keeping it safe',

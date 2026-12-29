@@ -13,8 +13,22 @@ const uuid = (value: unknown) => {
   return value;
 };
 
+const future = (value: unknown) => {
+  if (value === undefined || value === null) return null;
+  const time = typeof value === 'string' ? Date.parse(value) : NaN;
+  if (!(time > Date.now() && time < Date.now() + 366 * 864e5)) throw new Fail(400, 'validation', 'Choose a time in the future, up to a year away.');
+  return new Date(time).toISOString();
+};
+
+const number = (value: unknown) => {
+  if (!Number.isSafeInteger(value) || (value as number) < 1) throw new Fail(400, 'validation', 'Some of the details are not valid. Please check them.');
+  return value;
+};
+
 const CALLS: Record<string, (b: any) => [string, object]> = {
   games: () => ['admin_games', {}],
+  stats: () => ['admin_stats', {}],
+  news: () => ['admin_news', {}],
   history: () => ['admin_history', {}],
   players: (b) => ['admin_players', { p_search: text(b.search, 254) }],
   grant: (b) => [
@@ -34,12 +48,17 @@ const CALLS: Record<string, (b: any) => [string, object]> = {
     { p_player: uuid(b.player), p_reason: text(b.reason, 300), p_days: Number.isInteger(b.days) && b.days > 0 && b.days <= 3650 ? b.days : null },
   ],
   unsuspend: (b) => ['admin_unsuspend', { p_player: uuid(b.player) }],
+  reports: (b) => ['admin_reports', { p_closed: b.closed === true }],
+  'report-mark': (b) => ['admin_report_mark', { p_id: number(b.id), p_closed: b.closed === true }],
+  messages: (b) => ['admin_messages', { p_closed: b.closed === true }],
+  'message-mark': (b) => ['admin_message_mark', { p_id: number(b.id), p_closed: b.closed === true }],
+  'message-delete': (b) => ['admin_message_delete', { p_id: number(b.id) }],
   banner: () => ['admin_banner', {}],
   'banner-save': (b) => [
     'admin_banner_save',
     { p_message: b.active === true ? text(b.message, 200) : String(b.message ?? '').slice(0, 200), p_tone: b.tone === 'warning' ? 'warning' : 'info', p_active: b.active === true },
   ],
-  'news-save': (b) => ['admin_news_save', { p_id: b.id ? uuid(b.id) : null, p_title: text(b.title, 120), p_body: text(b.body, 10000) }],
+  'news-save': (b) => ['admin_news_save', { p_id: b.id ? uuid(b.id) : null, p_title: text(b.title, 120), p_body: text(b.body, 10000), p_at: future(b.at) }],
   'news-delete': (b) => ['admin_news_delete', { p_id: uuid(b.id) }],
 };
 

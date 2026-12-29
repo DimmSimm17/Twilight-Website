@@ -6,21 +6,27 @@ import '../account/account.css';
 import T from '../T';
 import BannerForm from './BannerForm';
 import History from './History';
+import Messages from './Messages';
 import News from './News';
+import Overview from './Overview';
 import Players from './Players';
+import Reports from './Reports';
 import { ask } from './api';
 
 type State = { admin: boolean; verified: boolean; hasApp: boolean };
 
-const TABS = ['News', 'Players', 'Banner', 'History'];
+const TABS = ['Overview', 'Reports', 'Messages', 'Players', 'News', 'Banner', 'History'];
 
 export default function Admin() {
   const [state, setState] = useState<State | null | undefined>(undefined);
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState('Overview');
+  const [wanted, setWanted] = useState('');
 
   useEffect(() => {
     ask<State>({ op: 'state' }).then(setState, () => setState(null));
   }, []);
+
+  const show = (search: string) => { setWanted(search); setTab('Players'); };
 
   if (state === undefined) return <main className="acct"><p>Loading…</p></main>;
 
@@ -50,16 +56,19 @@ export default function Admin() {
     <main className="acct">
       <nav>
         <strong>Admin</strong>
-        {TABS.map((name, i) => (
-          <button key={name} aria-current={i === tab || undefined} onClick={() => setTab(i)}>{name}</button>
+        {TABS.map((name) => (
+          <button key={name} aria-current={name === tab || undefined} onClick={() => { setWanted(''); setTab(name); }}>{name}</button>
         ))}
       </nav>
       <div>
-        <h1>{TABS[tab]}</h1>
-        {tab === 0 && <News />}
-        {tab === 1 && <Players />}
-        {tab === 2 && <BannerForm />}
-        {tab === 3 && <History />}
+        <h1>{tab}</h1>
+        {tab === 'Overview' && <Overview onOpen={setTab} />}
+        {tab === 'Reports' && <Reports onPlayer={show} />}
+        {tab === 'Messages' && <Messages onPlayer={show} />}
+        {tab === 'Players' && <Players key={wanted} start={wanted} />}
+        {tab === 'News' && <News />}
+        {tab === 'Banner' && <BannerForm />}
+        {tab === 'History' && <History />}
       </div>
     </main>
   );

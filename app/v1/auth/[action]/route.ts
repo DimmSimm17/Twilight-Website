@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isVerificationCode, validateEmail, validatePassword, validateUsername } from '../../../../lib/validation';
 
+import { captchaOn, checkCaptcha } from '../../../../lib/captcha';
 import { findFactor, passFactor } from '../../../../lib/mfa';
 import { Fail, supa } from '../../../../lib/supabase';
 
@@ -75,6 +76,8 @@ async function handle(action: string, b: Record<string, string>, web: boolean) {
     case 'register': {
       check(validateUsername(b.username ?? ''));
       check(validatePassword(b.password ?? ''));
+      if (captchaOn && !web) throw new Fail(403, 'use_website', 'Please create your account on the Twilight Games website.');
+      await checkCaptcha(b.captcha);
       const taken = new Fail(409, 'email_taken', 'An account with that email already exists.');
       if (await supa('/rest/v1/rpc/username_taken', { name: b.username }))
         throw new Fail(409, 'username_taken', 'That username is taken.');
@@ -127,7 +130,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ act
   try {
     const raw: unknown = await req.json().catch(() => null);
     const body: Record<string, string> = {};
-    for (const [k, v] of Object.entries(raw ?? {})) if (typeof v === 'string' && v.length <= 512) body[k] = v;
+    for (const [k, v] of Object.entries(raw ?? {})) if (typeof v === 'string' && v.length <= (k === 'captcha' ? 2048 : 512)) body[k] = v;
     if (web && (action === 'refresh' || action === 'sign-out')) body.refreshToken = req.cookies.get(COOKIE)?.value ?? '';
     if (action === 'mfa') body.refreshToken = (web && req.cookies.get(WAITING)?.value) || '';
     const data: any = await handle(action, body, web);

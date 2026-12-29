@@ -11,6 +11,7 @@ type Player = {
   created_at: string | null;
   last_sign_in_at: string | null;
   name_changed_at: string | null;
+  avatar: string | null;
   picture: boolean;
   admin: boolean;
   suspended: { reason: string; until: string | null } | null;
@@ -19,8 +20,8 @@ type Player = {
 
 const KINDS: Record<string, string> = { gift: 'Gift', early_access: 'Early access', purchase: 'Bought', promo: 'Promotion' };
 
-export default function Players() {
-  const [search, setSearch] = useState('');
+export default function Players({ start }: { start: string }) {
+  const [search, setSearch] = useState(start);
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [games, setGames] = useState<Game[]>([]);
   const [busy, setBusy] = useState(false);
@@ -28,6 +29,7 @@ export default function Players() {
 
   useEffect(() => {
     ask<{ data: Game[] }>({ op: 'games' }).then((r) => setGames(r.data), (e) => setMsg(problem(e)));
+    if (start) void run(null);
   }, []);
 
   async function run(request: object | null, done = '') {
@@ -84,7 +86,10 @@ export default function Players() {
       {players?.length === 0 && <p>No players found.</p>}
       {players?.map((player) => (
         <section className="card" key={player.id}>
-          <h2>{player.username}</h2>
+          <div className="picture">
+            <span className="avatar picture__image">{player.avatar ? <img src={player.avatar} alt="" /> : player.username[0]?.toUpperCase()}</span>
+            <h2>{player.username}</h2>
+          </div>
           <p>
             ID: {player.id}<br />
             {player.email}<br />

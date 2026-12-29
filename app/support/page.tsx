@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { legal } from '../../lib/legal';
 import T from '../T';
+import SupportForm from './SupportForm';
 
 export const metadata: Metadata = { title: 'Support' };
 
@@ -25,8 +27,13 @@ export default function Support() {
           <p><T>{answer}</T></p>
         </details>
       ))}
+      <section className="contact-form">
+        <h2><T>Send us a message</T></h2>
+        <SupportForm />
+      </section>
+      <p className="aside"><T>Is another player breaking the rules?</T> <Link href="/report"><T>Report a player</T></Link></p>
       {EMAIL && (
-        <p className="contact"><T>Still stuck?</T> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p className="aside"><T>Rather use email?</T> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       )}
     </main>
   );
